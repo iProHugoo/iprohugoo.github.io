@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hugo Coelho</title>
+<meta name="theme-color" content="#0a101e">
+<meta name="description" content="Hugo Coelho, de Uberlândia. Suporte de TI, entusiasta de engenharia de IA. Projetos pessoais, projetos de trabalho e estudos.">
+<link rel="canonical" href="https://iprohugoo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://iprohugoo.github.io/">
+<meta property="og:title" content="Hugo Coelho">
+<meta property="og:description" content="Hugo Coelho, de Uberlândia. Suporte de TI, entusiasta de engenharia de IA. Projetos pessoais, projetos de trabalho e estudos.">
+<meta property="og:image" content="https://iprohugoo.github.io/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A logo do coelho ao lado da frase: Se é chato e se repete, dá para automatizar.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/inicio.css">
+<link rel="stylesheet" href="css/pessoais.css">
+<link rel="stylesheet" href="css/trabalho.css">
+<link rel="stylesheet" href="css/estudos.css">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("anima")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-car-front" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol>
+<symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
+<symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-luggage" viewBox="0 0 24 24"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol>
+<symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+<symbol id="i-copy-check" viewBox="0 0 24 24"><path d="m12 15 2 2 4-4"/><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+<symbol id="i-app-window" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4v4"/><path d="M18 4v4"/><path d="M2 8h20"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-hard-drive" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol>
+<symbol id="i-memory-stick" viewBox="0 0 24 24"><path d="M12 12v-2"/><path d="M12 18v-2"/><path d="M16 12v-2"/><path d="M16 18v-2"/><path d="M2 11h1.5"/><path d="M20 18v-2"/><path d="M20.5 11H22"/><path d="M4 18v-2"/><path d="M8 12v-2"/><path d="M8 18v-2"/><rect x="2" y="6" width="20" height="10" rx="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+<symbol id="i-folder-symlink" viewBox="0 0 24 24"><path d="M2 9.35V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7"/><path d="m8 16 3-3-3-3"/></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+<symbol id="i-file-exclamation-point" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+<symbol id="i-fingerprint-pattern" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></symbol>
+<symbol id="i-lock-keyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></symbol>
+<symbol id="i-brush-cleaning" viewBox="0 0 24 24"><path d="m16 22-1-4"/><path d="M19 14a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1"/><path d="M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z"/><path d="m8 22 1-4"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+<symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/></symbol>
+<symbol id="i-alarm-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="i-aviao" viewBox="0 0 40 40"><path d="M36 20 6 7l6 13-6 13z"/></symbol>
+<path id="lo" d="M127.7 116.6H128C130.7 116.6 133.4 116.8 135.9 117.2C138.6 84.5 152 58.8 173.7 44.85C177.6 42.2 178.9 41.6 180.5 41.6C183.95 41.6 185.4 44 187.6 53.55C189.65 62.25 190.2 72.95 189.05 82.2C188.75 84.6 188.4 86.6 188 88.5L179.45 82.8C180.5 73.6 180.3 64 177.95 53.65C164.4 63.3 155 77.4 149.95 93.7C147.2 102.6 145.9 110.7 144.45 129C138.9 127.1 133.5 126.05 128 126.05H127.7z"/><path id="lr" d="M127.7 214.3H128C134.6 214.3 139.7 212 144.7 208.7C149 205.8 150.6 205 157.7 202.3C165.7 199.3 167.4 198.7 169.3 197.5C175.9 193.5 181.65 182.8 181.35 174.9C181.15 170.75 180.3 168.55 176.4 162C172.4 155.4 172.5 155.6 172 152.2C170.9 145 169.2 140 165.9 134.65C169.9 129.5 173.9 123.6 177.65 116.75C166.7 124.1 166.5 124.2 164.05 124.2C163.2 124.2 162.4 124.13 161.75 124C159.4 127.6 156.9 131.1 154.2 134.5C158.2 139.2 160.6 143.9 161.75 149.6C150.3 153.3 147.3 156.1 145.6 163.2C145 165.7 144.6 168.4 144.35 171.1L165.35 162.1C171.2 171.7 171.45 172.3 171.75 174.5C172.25 177.9 169.75 184 166.45 187.6C164.6 189.6 164.1 189.85 154.6 193.4C145.9 196.7 144.05 197.55 139.95 200.4C135 203.85 132.1 204.95 128 204.95H127.7z"/><path id="lm" d="M127.5 116.600C130.700 116.600 133.400 116.800 135.900 117.200C138.600 84.500 152 58.800 173.700 44.850C177.600 42.200 178.900 41.600 180.500 41.600C183.950 41.600 185.400 44 187.600 53.550C189.650 62.250 190.200 72.950 189.050 82.200C188.750 84.600 188.400 86.600 188 88.500L188 104L177.650 116.750C173.900 123.600 169.900 129.500 165.900 134.650C169.200 140 170.900 145 172 152.200C172.500 155.600 172.400 155.400 176.400 162C180.300 168.550 181.150 170.750 181.350 174.900C181.650 182.800 175.900 193.500 169.300 197.500C167.400 198.700 165.700 199.300 157.700 202.300C150.600 205 149 205.800 144.700 208.700C139.700 212 134.600 214.300 127.500 214.300z"/>
+<g id="logo"><use href="#lo"/><use href="#lo" transform="matrix(-1 0 0 1 256 0)"/><use href="#lr"/><use href="#lr" transform="matrix(-1 0 0 1 256 0)"/><path d="M131.5 140.2h5.9l-12.9 30.7h-6.1zM118.1 182.9h19.8v5.1h-19.8z"/><g style="fill:rgb(var(--sinal))"><path d="M91.9 80.1v9.1L77.7 98.9l14.2 9.65v9.1L69.15 102.15V95.7z"/><path d="M164.1 80.1v9.1l14.2 9.7-14.2 9.65v9.1l22.75-15.5V95.7z"/></g></g>
+<g id="logo-c"><g style="fill:rgb(var(--pele,var(--azul)))"><use href="#lm"/><use href="#lm" transform="matrix(-1 0 0 1 256 0)"/></g><use href="#lo"/><use href="#lo" transform="matrix(-1 0 0 1 256 0)"/><use href="#lr"/><use href="#lr" transform="matrix(-1 0 0 1 256 0)"/><path d="M131.5 140.2h5.9l-12.9 30.7h-6.1zM118.1 182.9h19.8v5.1h-19.8z"/><g style="fill:rgb(var(--sinal))"><path d="M91.9 80.1v9.1L77.7 98.9l14.2 9.65v9.1L69.15 102.15V95.7z"/><path d="M164.1 80.1v9.1l14.2 9.7-14.2 9.65v9.1l22.75-15.5V95.7z"/></g></g>
+<g id="pegada"><ellipse cx="-7.5" cy="9" rx="4.4" ry="10.5"/><ellipse cx="7.5" cy="9" rx="4.4" ry="10.5"/><ellipse cx="-3" cy="-13" rx="3.3" ry="5"/><ellipse cx="3.5" cy="-23" rx="3.3" ry="5"/></g>
+</defs></svg>
+
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="nome" href="#inicio" aria-label="Hugo Coelho, início"><svg class="logo" viewBox="60 34 136 188" aria-hidden="true"><use href="#logo"/></svg><b>Hugo Coelho</b></a>
+  <span class="hora rel" aria-hidden="true"><i>0</i><i>6</i><i>:</i><i>0</i><i>0</i></span>
+  <nav class="paginas" aria-label="Páginas">
+    <a href="#pessoais">Projetos pessoais</a>
+    <a href="#trabalho">Projetos de trabalho</a>
+    <a href="#estudos">Estudos</a>
+  </nav>
+  <div class="fora"><a href="https://www.linkedin.com/in/iProHugoo/" target="_blank" rel="me noopener" title="LinkedIn"><svg class="marca" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="so-leitor">LinkedIn</span></a><a href="https://github.com/iProHugoo" target="_blank" rel="me noopener" title="GitHub"><svg class="marca" aria-hidden="true"><use href="#i-github"/></svg><span class="so-leitor">GitHub</span></a></div>
+  <button class="para" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span class="so-leitor">Pausar as animações</span></button>
+  <button class="abre" type="button" aria-haspopup="dialog" aria-label="Abrir o menu"><span class="rel" aria-hidden="true"><i>0</i><i>6</i><i>:</i><i>0</i><i>0</i></span><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</header>
+
+<dialog class="menu" aria-label="Menu">
+  <div><a href="#inicio" aria-label="Início"><svg class="logo" viewBox="60 34 136 188" aria-hidden="true"><use href="#logo"/></svg></a><button type="button" aria-label="Fechar o menu"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Páginas">
+    <a class="m-p" href="#pessoais" style="--a:var(--casa);--t:var(--casa-t)">Projetos pessoais</a>
+    <a class="m-t" href="#trabalho" style="--a:var(--claro);--t:var(--escuro)">Projetos de trabalho</a>
+    <a class="m-e" href="#estudos" style="--a:var(--papel);--t:var(--escuro)">Estudos</a>
+    <a class="liso" href="https://www.linkedin.com/in/iProHugoo/" target="_blank" rel="me noopener"><svg class="marca" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+    <a class="liso" href="https://github.com/iProHugoo" target="_blank" rel="me noopener"><svg class="marca" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+  </nav>
+</dialog>
+
+<div class="beira" aria-hidden="true"></div>
+<svg class="logo pulo" viewBox="60 34 136 188" aria-hidden="true"><use href="#logo-c"/></svg>
+
+<main id="conteudo" tabindex="-1">
+
+<div class="vista v-inicio" id="inicio">
+
+<section class="abertura">
+  <div class="fala">
+    <h1><span class="leve">Se é chato e se repete,</span> <span class="forte">dá para automatizar.</span></h1>
+    <div class="eco" aria-hidden="true"><span>Se é chato e se repete,</span><span>Se é chato e se repete,</span><span>Se é chato e se repete,</span></div>
+    <p>Sou o Hugo Coelho, de Uberlândia. Trabalho com suporte de TI e sou entusiasta de engenharia de IA. Estudo prompts, PowerShell e a plataforma Microsoft.</p>
+    <div class="botoes">
+      <a class="botao" href="https://www.linkedin.com/in/iProHugoo/" target="_blank" rel="me noopener"><svg class="marca" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+      <a class="botao vazado" href="https://github.com/iProHugoo" target="_blank" rel="me noopener"><svg class="marca" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    </div>
+  </div>
+  <div class="ninho" aria-hidden="true">
+    <svg class="logo saltador" viewBox="60 34 136 188">
+      <defs>
+        <mask id="mo" maskUnits="userSpaceOnUse" x="100" y="30" width="100" height="110"><path class="rsc r1" pathLength="100" d="M125 121.500L140 123C142 92 154 66 176 49C183 44 187 62 184 91"/></mask>
+        <mask id="mr" maskUnits="userSpaceOnUse" x="100" y="106" width="100" height="116"><path class="rsc r2" pathLength="100" d="M125 209.600C137 209.600 141 204.500 149 200.300C158 196.300 164 195 169.500 191C176 184 178.500 178.500 176.500 172C172 163.500 168.500 159.500 167.500 152C166 144 163.500 140 160 134.500C164 129 168 124 178 115"/><path class="rsc r3" pathLength="100" d="M170 154L141 170"/></mask>
+        <g id="meia"><g mask="url(#mo)"><use href="#lo"/></g><g mask="url(#mr)"><use href="#lr"/></g></g>
+      </defs>
+      <use href="#meia"/><use href="#meia" transform="matrix(-1 0 0 1 256 0)"/>
+      <path class="sg s1" d="M91.900 80.100v9.100L77.700 98.900l14.200 9.650v9.100L69.150 102.150V95.700z"/><path class="s2" d="M131.500 140.200h5.900l-12.900 30.700h-6.100z"/><path class="sg s3" d="M164.100 80.100v9.100l14.200 9.700-14.200 9.650v9.100l22.750-15.500V95.700z"/><path class="s4" d="M118.100 182.900h19.800v5.100h-19.800z"/>
+    </svg>
+  </div>
+</section>
+
+<section class="caminho" aria-labelledby="t-caminho">
+  <h2 id="t-caminho">Como cheguei aqui</h2>
+  <svg class="trilha" aria-hidden="true"></svg>
+  <ol>
+    <li class="etapa">
+      <div class="txt"><i class="marco"></i><h3><span class="ano">2020</span> Código</h3><p>Entrei em Sistemas para Internet, no IFTM. Fiz cursos de Java e TypeScript e, em 2021, um estágio com C#.</p></div>
+      <div class="demo d-ola" aria-hidden="true" data-ciclo="ola" data-olha>
+        <p><small>Java</small><code>System.out.println("Olá, mundo");</code><b>Olá, mundo</b></p>
+        <p><small>TypeScript</small><code>console.log("Olá, mundo");</code><b>Olá, mundo</b></p>
+        <p><small>C#</small><code>Console.WriteLine("Olá, mundo");</code><b>Olá, mundo</b></p>
+      </div>
+    </li>
+    <li class="etapa">
+      <div class="txt"><i class="marco"></i><h3><span class="ano">2022</span> Suporte</h3><p>Fui cuidar de computadores, redes e impressoras. Foi ali que vi quanta coisa se repete.</p></div>
+      <div class="demo d-imp" aria-hidden="true" data-ciclo="imp" data-olha>
+        <svg class="impressora" viewBox="0 0 320 120"><path d="M70 6h180v46H70z" fill="rgb(var(--az2))"/><rect x="10" y="40" width="300" height="76" rx="18"/><rect x="34" y="84" width="252" height="12" rx="6" fill="rgb(var(--azul))"/><circle class="luz" cx="280" cy="62" r="7"/></svg>
+        <div class="monte"><i>A impressora parou</i><i>Sem internet</i><i>A impressora parou</i><i>Computador lento</i><i>A impressora parou</i></div>
+      </div>
+    </li>
+    <li class="etapa">
+      <div class="txt"><i class="marco"></i><h3><span class="ano">2024</span> Automação</h3><p>Passei a automatizar o que se repete, com PowerShell e Power Apps.</p><p>Em 2025 me formei e abri horizontes para a era da IA, que crescia cada vez mais. A tecnologia muda todo dia, então o aprendizado é constante.</p></div>
+      <div class="demo d-auto" aria-hidden="true" data-ciclo="auto" data-olha>
+        <code>.\resolver-chamados.ps1</code>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg><span class="de">A impressora parou</span><span class="para-q">Fila de impressão limpa</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span class="de">Sem internet</span><span class="para-q">Rede testada e de volta</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span class="de">A impressora parou</span><span class="para-q">Fila de impressão limpa</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span class="de">Computador lento</span><span class="para-q">Temporários apagados</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span class="de">A impressora parou</span><span class="para-q">Fila de impressão limpa</span></li>
+        </ul>
+      </div>
+    </li>
+    <li class="etapa">
+      <div class="txt"><i class="marco"></i><h3><span class="ano">Agora</span> IA</h3><p>O mercado mudou, e eu fui estudar: prompts, MCP e agentes de IA. Ter programado antes me ajuda a conferir o que ela escreve.</p></div>
+      <div class="demo d-ia" aria-hidden="true" data-ciclo="ia" data-olha>
+        <p class="pedido"><span class="digita">Diga “olá, mundo” em oito linguagens</span></p>
+        <ul><li><small>Python</small><code>print("Olá, mundo")</code></li><li><small>Java</small><code>System.out.println("Olá, mundo");</code></li><li><small>TypeScript</small><code>console.log("Olá, mundo");</code></li><li><small>C#</small><code>Console.WriteLine("Olá, mundo");</code></li><li><small>PowerShell</small><code>Write-Output "Olá, mundo"</code></li><li><small>SQL</small><code>SELECT 'Olá, mundo';</code></li><li><small>Go</small><code>fmt.Println("Olá, mundo")</code></li><li><small>PHP</small><code>echo "Olá, mundo";</code></li></ul>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="provas" aria-labelledby="t-provas">
+  <div class="logica">
+    <div>
+      <h2 id="t-provas"><span>Antes da IA,</span> <span>aprendi a programar.</span></h2>
+      <p>Oito rainhas no tabuleiro, e nenhuma pode atacar a outra. Resolvi esse problema em Java, em 2022. Este tabuleiro segue os mesmos passos do meu código: começa sorteado e mexe sempre a rainha que mais ajuda.</p>
+      <p class="placar" role="status"><b>0</b><span>pares se atacando</span></p>
+      <div class="botoes"><button class="botao sorteia" type="button">Sortear de novo</button><a class="botao vazado" href="https://github.com/iProHugoo/8-Rainhas" target="_blank" rel="noopener">Ver o código em Java</a></div>
+    </div>
+    <div class="tabuleiro" role="img" aria-label="Tabuleiro de xadrez com oito rainhas, resolvendo o problema passo a passo" data-olha><svg class="ataques" viewBox="0 0 8 8"></svg></div>
+  </div>
+  <h3>Formação e certificados</h3>
+  <ul class="folhas-c" data-olha>
+    <li class="fc fc1"><h4>Tecnólogo em Sistemas para Internet</h4><p>Faculdade no IFTM, de 2020 a 2025</p></li>
+    <li class="fc fc2"><h4>Santander Bootcamp, Fullstack Developer</h4><p>Bootcamp de código, da tela ao servidor</p></li>
+    <li class="fc fc3"><h4>Semana Spring React</h4><p>Bootcamp da DevSuperior, 2021: Java no servidor, React na tela</p><a href="https://github.com/iProHugoo/SDS-3" target="_blank" rel="noopener">Ver o código</a></li>
+    <li class="fc fc4"><h4>Suporte em TI do Google</h4><p>Certificado profissional, pela Coursera</p></li>
+    <li class="fc fc5"><h4>Microsoft IT Support Specialist</h4><p>Certificado profissional, pela Coursera</p></li>
+    <li class="fc fc6"><h4>Inglês B2</h4><p>EF SET, intermediário superior</p><em>atualização pendente</em></li>
+    <li class="fc fc7"><a href="https://www.linkedin.com/in/iProHugoo/" target="_blank" rel="me noopener"><svg class="marca" aria-hidden="true"><use href="#i-linkedin"/></svg><div><h4>Tem mais no meu LinkedIn</h4><p>Outras certificações, formações e áreas de conhecimento estão sempre disponíveis lá.</p></div></a></li>
+  </ul>
+  <p class="mais">Outros cursos de código, com o projeto no GitHub: <a href="https://github.com/iProHugoo/NLW-5" target="_blank" rel="noopener">NLW 5, de React</a>, na Rocketseat, em 2021. <a href="https://github.com/iProHugoo/DevFinances" target="_blank" rel="noopener">Maratona Discover, de JavaScript</a>, na Rocketseat, em 2022. <a href="https://github.com/iProHugoo/Spotify-Imersao" target="_blank" rel="noopener">Imersão Front-end</a>, na Alura, em 2024.</p>
+</section>
+
+<section class="tecnicas" aria-labelledby="t-tec">
+  <h2 id="t-tec">O que eu uso, e onde</h2>
+  <p>No trabalho, <b>PowerShell</b> move a caixa de ferramentas do suporte. <b>Power Apps</b>, <b>Power Automate</b> e <b>Office Scripts</b> viraram o controle de equipamentos. O <b>Microsoft 365 Copilot</b> monta documentos, e o <b>ServiceNow</b> mostra os chamados.</p>
+  <p>Nos meus projetos, <b>TypeScript</b>, <b>React</b> e <b>Next.js</b> fazem as telas, e <b>SQLite</b> guarda os dados. <b>Python</b> move as automações: coleta de dados, processamento de arquivos e tarefas agendadas. <b>Docker</b> mantém os serviços no ar.</p>
+  <p>No começo, foram <b>Java</b> e <b>Spring</b> nos cursos e <b>C#</b>, <b>ASP.NET</b> e <b>PL/SQL</b> no estágio.</p>
+</section>
+
+<section class="escolhe" aria-labelledby="t-escolhe">
+  <h2 id="t-escolhe">Por onde quer entrar?</h2>
+  <nav class="tocas" aria-label="Por onde entrar" data-olha>
+    <a class="toca-porta b-pessoais" href="#pessoais"><span class="buraco"><i></i><span class="espreita" aria-hidden="true"><svg class="logo guarda" viewBox="60 34 136 188"><use href="#logo-c"/></svg></span></span><b>Projetos pessoais</b><small>Os aplicativos do meu cotidiano, em um dia inteiro.</small></a>
+    <a class="toca-porta b-trabalho" href="#trabalho"><span class="buraco"><i></i><span class="espreita" aria-hidden="true"><svg class="logo guarda" viewBox="60 34 136 188"><use href="#logo-c"/></svg></span></span><b>Projetos de trabalho</b><small>As ferramentas que fiz para o suporte.</small></a>
+    <a class="toca-porta b-estudos" href="#estudos"><span class="buraco"><i></i><span class="espreita" aria-hidden="true"><svg class="logo guarda" viewBox="60 34 136 188"><use href="#logo-c"/></svg></span></span><b>Estudos</b><small>Agentes de IA, MCP e prompts, com exemplos.</small></a>
+  </nav>
+</section>
+
+<section class="contato" aria-labelledby="t-contato">
+  <h2 id="t-contato">Vamos conversar?</h2>
+  <p class="aberto">Estou aberto a contatos. E, se quiser consultar mais certificações, formações e áreas de conhecimento, está tudo sempre disponível no meu LinkedIn.</p>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/iProHugoo/" target="_blank" rel="me noopener"><svg class="marca" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a></li>
+    <li><a href="https://github.com/iProHugoo" target="_blank" rel="me noopener"><svg class="marca" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
+  </ul>
+  <p class="sempre">Estou sempre estudando e em constante evolução, buscando os melhores meios e métodos do mercado e os melhores resultados. Por isso, esta página também está em constante atualização.</p>
+  <svg class="rastro" aria-hidden="true" data-olha></svg>
+  <p class="agora"></p>
+</section>
+
+</div>
+
+<div class="vista v-pessoais" id="pessoais">
+
+<section class="hero">
+  <div class="hero-texto">
+    <h1><span class="durmo">Eu durmo.</span> <span class="nao">Meus aplicativos, não.</span></h1>
+    <p>Este é um dia inteiro dos aplicativos que fiz para o meu cotidiano. Role para passar as horas. Eles são particulares, então os dados aqui são inventados.</p>
+  </div>
+  <div class="rolo" aria-hidden="true">
+    <div class="faixa" data-faixa="tarefas" style="--a:var(--promo);--t:var(--promo-t)"><b>Roda automações</b></div>
+    <div class="faixa" data-faixa="voos" style="--a:var(--viag);--t:var(--viag-t)"><b>Vigia passagens</b></div>
+    <div class="faixa" data-faixa="rede" style="--a:var(--fin);--t:var(--fin-t)"><b>Mede a internet</b></div>
+    <div class="faixa" data-faixa="copias" style="--a:var(--casa);--t:var(--casa-t)"><b>Guarda cópias</b></div>
+    <div class="faixa" data-faixa="pulso" style="--a:var(--treino);--t:var(--treino-t)"><b>Confere os serviços</b></div>
+    <div class="agulha"><span>23:40</span></div>
+  </div>
+  <p class="so-leitor">Abaixo, a agenda de uma noite dos meus aplicativos, em ritmo acelerado: eles rodam automações sem parar, vigiam passagens a cada 25 minutos, medem a internet a cada 5, guardam cópias de madrugada e conferem se os serviços estão no ar.</p>
+</section>
+
+<section class="casa" aria-label="Durante o dia">
+  <div class="palco">
+
+    <div class="base">
+      <svg class="lampada" viewBox="0 0 360 1000" aria-hidden="true"><use href="#lampada"/></svg>
+      <div class="dito abre">
+        <h2>No meu cotidiano, cada assunto tem o seu aplicativo.</h2>
+      </div>
+    </div>
+
+    <article class="mundo m-casa" style="--a:var(--casa);--t:var(--casa-t)">
+      <svg class="lampada" viewBox="0 0 360 1000" aria-hidden="true">
+        <g id="lampada"><path class="fio" d="M180 0V806"/><path class="cupula" d="M164 800h32v20c78 8 138 62 146 132H18c8-70 68-124 146-132z"/><path class="bulbo" d="M136 952h88a44 40 0 0 1-88 0z"/></g>
+      </svg>
+      <div class="dito"><h3>Casa</h3><p>Um toque e o quarto muda de cena: ler, ver um filme, dormir. Ainda é ensaio. Os aparelhos de verdade entram depois.</p></div>
+      <div class="fone" aria-hidden="true" data-ciclo="casa">
+        <div class="st"><b data-hora></b><i></i></div>
+        <div class="cab"><b>Casa</b><span>C</span></div>
+        <div class="bl">
+          <small>Luz do quarto</small>
+          <strong class="troca"><span>Apagada</span><span>Acesa</span></strong>
+          <div class="regua"><i></i></div>
+          <em class="bt">Acender</em>
+        </div>
+        <svg class="quarto" viewBox="0 0 296 206">
+          <rect class="parede" width="296" height="206" rx="24"/>
+          <circle class="brilho b1" cx="196" cy="44" r="104"/><circle class="brilho b2" cx="52" cy="112" r="58"/>
+          <path class="peca" d="M196 0v26m-20 14a20 16 0 0 1 40 0z"/>
+          <rect class="janela" x="28" y="26" width="62" height="58" rx="8"/><path class="janela-l" d="M59 26v58M28 55h62"/>
+          <path class="peca" d="M40 128l6-22h14l6 22zM52 128v18M34 146h38v36H34z"/>
+          <path class="cama" d="M92 118a12 12 0 0 1 12-12h132a12 12 0 0 1 12 12v30H92z"/><rect class="cama2" x="84" y="138" width="176" height="44" rx="12"/><rect class="traves" x="100" y="124" width="48" height="24" rx="10"/>
+        </svg>
+        <div class="cenas"><span>Ler</span><span>Filme</span><span>Dormir</span></div>
+        <i class="dedo"></i>
+      </div>
+    </article>
+
+    <article class="mundo m-treino" style="--a:var(--treino);--t:var(--treino-t)">
+      <div class="barra" aria-hidden="true"><i class="ferro"></i><i class="an e1"></i><i class="an e2"></i><i class="an e3"></i><i class="an d1"></i><i class="an d2"></i><i class="an d3"></i></div>
+      <div class="dito"><h3>Treino</h3><p>A IA monta o plano com os aparelhos que a pessoa tem. Fotografe o prato e ela estima a refeição.</p></div>
+      <div class="fone" aria-hidden="true" data-ciclo="treino">
+        <div class="st"><b data-hora></b><i></i></div>
+        <div class="cab"><b>Treino</b><span>C</span></div>
+        <div class="bl">
+          <small>Supino reto</small>
+          <strong><span data-n="serie">4</span> de 4</strong>
+          <p>séries feitas</p>
+          <svg class="halter" viewBox="0 0 260 74"><path class="h-ferro" d="M10 37h240"/><g class="h-an"><rect x="62" y="6" width="12" height="62" rx="5"/><rect x="186" y="6" width="12" height="62" rx="5"/></g><g class="h-an"><rect x="47" y="12" width="12" height="50" rx="5"/><rect x="201" y="12" width="12" height="50" rx="5"/></g><g class="h-an"><rect x="32" y="18" width="12" height="38" rx="5"/><rect x="216" y="18" width="12" height="38" rx="5"/></g><g class="h-an"><rect x="17" y="24" width="12" height="26" rx="5"/><rect x="231" y="24" width="12" height="26" rx="5"/></g></svg>
+        </div>
+        <div class="li s1"><i class="ck"><svg class="ic"><use href="#i-check"/></svg></i><div><b>1ª série</b><small>12 vezes, 40 kg</small></div></div>
+        <div class="li s2"><i class="ck"><svg class="ic"><use href="#i-check"/></svg></i><div><b>2ª série</b><small>10 vezes, 45 kg</small></div></div>
+        <div class="li s3"><i class="ck"><svg class="ic"><use href="#i-check"/></svg></i><div><b>3ª série</b><small>8 vezes, 50 kg</small></div></div>
+        <div class="li s4"><i class="ck"><svg class="ic"><use href="#i-check"/></svg></i><div><b>4ª série</b><small>8 vezes, 50 kg</small></div></div>
+      </div>
+    </article>
+
+    <article class="mundo m-notas" style="--a:var(--notas);--t:var(--notas-t)">
+      <div class="folhas" aria-hidden="true">
+        <i class="fl f1"><span>presente da mãe</span></i>
+        <i class="fl f2"><span>arroz<br>café<br>brócolis</span></i>
+        <i class="fl f3"><span>regar as plantas</span></i>
+        <i class="fl f4"><span>dentista amanhã, 15h</span></i>
+      </div>
+      <div class="dito"><h3>Notas</h3><p>Escrevo tudo de uma vez, do jeito que vier. O aplicativo separa os assuntos e põe cada um no seu dia.</p></div>
+      <div class="fone claro" aria-hidden="true" data-ciclo="notas">
+        <div class="st"><b data-hora></b><i></i></div>
+        <div class="cab"><b>Notas</b><span>C</span></div>
+        <div class="papel">
+          <div class="tr"><div><b>Dentista</b><small>Amanhã, 15:00</small></div><u>qua<b>30</b></u></div>
+          <div class="tr"><div><b>Comprar pão</b><small>Hoje</small></div><u>ter<b>29</b></u></div>
+          <div class="tr"><div><b>Pintar a sala</b><small>Ideia, sem data</small></div><svg class="ic"><use href="#i-lightbulb"/></svg></div>
+          <p class="digita">Dentista amanhã 15h, comprar pão, ideia: pintar a sala</p>
+          <em class="bt">Separar em 3 notas</em>
+          <i class="dedo"></i>
+        </div>
+        <div class="semana"><span>seg<b>28</b></span><span class="hj tem">ter<b>29</b></span><span class="tem">qua<b>30</b></span><span>qui<b>31</b></span><span>sex<b>1</b></span><span>sáb<b>2</b></span><span>dom<b>3</b></span></div>
+        <div class="bil"><small>Bilhete para Bia</small><p>tem pão de queijo no forno</p></div>
+      </div>
+    </article>
+
+    <article class="mundo m-fin" style="--a:var(--fin);--t:var(--fin-t)">
+      <div class="agua" aria-hidden="true"><svg viewBox="0 0 2880 40" preserveAspectRatio="none"><path d="M0 20c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0 240-26 360 0 240 26 360 0 240-26 360 0 240 26 360 0v20H0z"/></svg></div>
+      <svg class="gota" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 2C44 24 56 36 56 52a26 26 0 0 1-52 0C4 36 16 24 30 2z"/></svg>
+      <div class="dito"><h3>Finanças</h3><p>Quanto dá para gastar hoje, sem conta de cabeça. Puxe a gota e veja se o gasto cabe antes de gastar.</p></div>
+      <div class="fone" aria-hidden="true" data-ciclo="fin">
+        <div class="st"><b data-hora></b><i></i></div>
+        <div class="cab"><b>Finanças</b><span>C</span></div>
+        <div class="bl">
+          <div class="nivel"><svg viewBox="0 0 860 26" preserveAspectRatio="none"><path d="M0 14c72-18 143-18 215 0s143 18 215 0 143-18 215 0 143 18 215 0v12H0z"/></svg></div>
+          <small>Livre hoje</small>
+          <strong>R$ <span data-n="livre">47,80</span></strong>
+          <p class="troca2"><span>Puxe a gota para testar um gasto</span><span>Cabe. Cinema para dois, R$ 64</span></p>
+          <i class="pingo"><svg class="ic"><use href="#i-droplet"/></svg></i>
+        </div>
+        <div class="li"><i class="med"><svg class="ic"><use href="#i-lightbulb"/></svg></i><div><b>Energia</b><small>Vence amanhã, separada</small></div><b>R$ 212</b></div>
+        <div class="li"><i class="med"><svg class="ic"><use href="#i-calendar-days"/></svg></i><div><b>Até o fim do mês</b><small>Tudo o que ainda sai</small></div><b>R$ 1.480</b></div>
+      </div>
+    </article>
+
+    <article class="mundo m-carro" style="--a:var(--carro);--t:var(--carro-t)">
+      <div class="pista" aria-hidden="true"></div>
+      <svg class="moto" viewBox="60 0 580 274" aria-hidden="true"><g class="m-corpo"><path class="m-c" d="M 318 96 Q 326 60 368 50 Q 424 40 462 62 Q 476 72 470 92 L 446 108 Q 392 122 336 112 Q 318 108 318 96 Z"/><path class="m-c" d="M 322 100 Q 296 112 262 104 L 176 78 Q 158 72 146 60 Q 176 58 214 66 L 292 76 Q 314 78 322 88 Z"/><path class="m-c" d="M 326 86 Q 296 74 262 70 L 206 62 Q 236 52 270 60 Q 306 66 332 80 Z"/><g class="m-l"><path d="M 474 88 L 330 178 M 470 104 L 436 190 L 334 214 M 474 88 L 436 190 M 330 178 L 334 214 M 330 178 L 268 112 M 400 134 L 436 190 M 362 158 L 398 200" stroke-width="2"/><path d="M 334 198 L 168 184 M 334 206 L 170 198" stroke-width="2.4"/><path d="M 470 66 L 536 186 M 482 62 L 548 184" stroke-width="2.6"/><path d="M 474 58 Q 462 44 438 42 M 474 58 L 482 52" stroke-width="3" stroke-linecap="round"/><path d="M 446 40 h -18 q -4 0 -4 3 t 4 3 h 18 z"/><path d="M 492 62 q 22 -2 28 14 q 2 18 -16 22 q -14 0 -18 -14 z"/><path d="M 484 52 l 22 -8 l 6 8 l -20 10 z"/><path d="M 456 36 L 448 14 q 12 -10 24 -2 q 4 10 -4 16 l -12 2"/><path d="M 476 154 Q 508 104 566 112 Q 592 118 606 138" stroke-width="2"/><path d="M 148 60 l -14 2 l 6 12 l 18 -2 z"/><path d="M 176 92 L 130 126 l 4 6 l 52 -30 M 316 236 h 22 M 296 208 l -18 10"/><path d="M 292 122 L 268 186 M 300 126 l -16 -1 l 12 9 l -17 0 l 12 9 l -17 0 l 12 9 l -17 0 l 11 9 l -16 0 l 11 9 l -16 1"/><path d="M 418 156 Q 452 168 446 204 Q 438 240 396 244 L 292 244 M 292 238 L 288 250 L 176 246 Q 168 238 176 228 L 288 232 Z"/><path d="M 320 172 Q 330 158 356 158 L 408 164 Q 424 168 424 188 L 420 214 Q 418 222 408 222 L 326 222 Q 312 220 312 204 Z" stroke-width="1.8"/><circle cx="352" cy="194" r="20"/><circle cx="352" cy="194" r="12" stroke-dasharray="3 2.5"/><circle cx="396" cy="194" r="13"/><path d="M 356 158 L 366 118 L 414 126 L 408 164 M 361 146 l 48 7 M 363 137 l 48 7 M 365 128 l 48 7" stroke-width="1.6"/><rect x="376" y="140" width="22" height="9" rx="2" transform="rotate(9 387 144)"/><path d="M 386 150 L 394 188"/></g><g><path d="M 366 118 q 4 -9 12 -8 l 30 5 q 8 2 6 11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 374 122 l 1.5 -9 M 371 114 l 8 1.5 M 384 124 l 1.5 -9 M 381 116 l 8 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g><g><path d="M 404 94 l -1.5 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M 398.5 101.5 l 7.5 1.2 l -1 6 l -7.5 -1.2 z" fill="currentColor" fill-opacity="0.5" stroke="currentColor" stroke-width="1.3"/><path d="M 400 109 l -1.8 9 M 396 121 l 4.5 0.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M 404 94 q 2 -10 -8 -12" fill="none" stroke="currentColor" stroke-width="1.3"/></g><g><path d="M 330 102 h 40 q 3 0 3 3 l -2 18 q 0 3 -3 3 h -36 q -3 0 -3 -3 l -2 -18 q 0 -3 3 -3 z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/><path d="M 334 121 l 4 -14 l 4 14 l 4 -14 l 4 14 l 4 -14 l 4 14 l 4 -14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></g><g><rect x="270" y="106" width="34" height="24" rx="3" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.6"/><path d="M 275 106 v -4 h 7 v 4 M 292 106 v -4 h 7 v 4 M 275 116 h 7 M 292 116 h 7 M 295.5 112.5 v 7" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g><path d="M 440 112 l 9 2 l -7 62 l -9 -2 z" transform="translate(6 -2)" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M 445 118 l 9 2 M 444.3 126 l 9 2 M 443.4 134 l 9 2 M 442.5 142 l 9 2 M 441.6 150 l 9 2 M 440.7 158 l 9 2 M 439.8 166 l 9 2" stroke="currentColor" stroke-width="0.9"/><path d="M 446 113 Q 430 110 416 122 M 439 172 Q 428 178 422 174" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g><path d="M 318 214 Q 312 236 326 240 L 402 240 Q 416 238 418 214" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M 317 224 q 8 -4 16 0 t 17 0 t 17 0 t 17 0 t 17 0 t 14 0 q -3 13 -14 14 h -74 q -10 -1 -10 -14 z" fill="currentColor" fill-opacity="0.45"/></g><g><rect x="415" y="196" width="18" height="20" rx="4" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"/><path d="M 420 199 v 14 M 424 199 v 14 M 428 199 v 14" stroke="currentColor" stroke-width="1"/></g><g><rect x="462" y="34" width="17" height="12" rx="3" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5"/><path d="M 465 31 h 11 M 478 44 Q 500 60 508 100 L 536 160 Q 540 172 526 178" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/></g><g><circle cx="168" cy="190" r="35" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4 3.3" opacity="0.8"/><circle cx="334" cy="198" r="10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="3 2.2" opacity="0.9"/><path d="M 170 153 L 334 185.5" stroke="currentColor" stroke-width="4.2" stroke-dasharray="5 2"/></g><g><path d="M 172 227 L 336 210.5" stroke="currentColor" stroke-width="4.2" stroke-dasharray="5 2"/><path d="M 236 230 q -6 9 0 13 q 6 -4 0 -13 z M 256 227 q -5 8 0 11 q 5 -3 0 -11 z" fill="currentColor" fill-opacity="0.7"/></g></g><g class="m-roda" style="transform-origin:168px 190px"><g class="m-l"><g><circle cx="168" cy="190" r="68.64" fill="none" stroke="currentColor" stroke-width="18.72" opacity="0.16"/><circle cx="168" cy="190" r="78" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="168" cy="190" r="59.28" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="168" cy="190" r="75.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-dasharray="3.9 7.41" opacity="0.75"/></g><g><circle cx="168" cy="190" r="55.28"/><path d="M 162.2 178.1 L 159.4 135.4 M 173.8 178.1 L 176.6 135.4"/><path d="M 177.5 180.8 L 217.3 164.9 M 181.1 191.8 L 222.6 181.4"/><path d="M 179.7 196.2 L 207.1 229.1 M 170.3 203.1 L 193.1 239.3"/><path d="M 165.7 203.1 L 142.9 239.3 M 156.3 196.2 L 128.9 229.1"/><path d="M 154.9 191.8 L 113.4 181.4 M 158.5 180.8 L 118.7 164.9"/><circle cx="168" cy="190" r="13.26"/><circle cx="168" cy="190" r="4.68"/></g><g><circle cx="168" cy="190" r="30" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.75"/><circle cx="168" cy="190" r="21.6" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.5 3.2" opacity="0.6"/></g></g></g><path d="M 172.2 171.9 L 175.8 156.1 A 34.8 34.8 0 0 1 201.9 182.2 L 186.1 185.8 A 18.6 18.6 0 0 0 172.2 171.9 Z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><g class="m-roda" style="transform-origin:540px 190px"><g class="m-l"><g><circle cx="540" cy="190" r="68.64" fill="none" stroke="currentColor" stroke-width="18.72" opacity="0.16"/><circle cx="540" cy="190" r="78" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="540" cy="190" r="59.28" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="540" cy="190" r="75.4" fill="none" stroke="currentColor" stroke-width="3.4" stroke-dasharray="3.9 7.41" opacity="0.75"/></g><g><circle cx="540" cy="190" r="55.28"/><path d="M 534.2 178.1 L 531.4 135.4 M 545.8 178.1 L 548.6 135.4"/><path d="M 549.5 180.8 L 589.3 164.9 M 553.1 191.8 L 594.6 181.4"/><path d="M 551.7 196.2 L 579.1 229.1 M 542.3 203.1 L 565.1 239.3"/><path d="M 537.7 203.1 L 514.9 239.3 M 528.3 196.2 L 500.9 229.1"/><path d="M 526.9 191.8 L 485.4 181.4 M 530.5 180.8 L 490.7 164.9"/><circle cx="540" cy="190" r="13.26"/><circle cx="540" cy="190" r="4.68"/></g><g><circle cx="540" cy="190" r="44" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.75"/><circle cx="540" cy="190" r="31.68" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="1.5 3.2" opacity="0.6"/></g></g></g><path d="M 512.9 193.3 L 489.3 196.2 A 51.04 51.04 0 0 1 512.2 147.2 L 525.1 167.1 A 27.28 27.28 0 0 0 512.9 193.3 Z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="dito"><h3>Carro</h3><p>Avisa a revisão pelo quilômetro rodado e explica o barulho estranho antes da oficina.</p></div>
+      <div class="fone" aria-hidden="true" data-ciclo="carro">
+        <div class="st"><b data-hora></b><i></i></div>
+        <div class="cab"><b>Carro</b><span>C</span></div>
+        <div class="bl">
+          <small>Moto 500</small>
+          <strong><span data-n="km">18.764</span> km</strong>
+          <p>Corrente: faltam 5.800 km</p>
+          <div class="tanque"><i></i></div>
+        </div>
+        <div class="li oleo"><i class="med"><svg class="ic"><use href="#i-wrench"/></svg></i><div><b>Troca de óleo</b><small class="troca3"><span>Faltam 30 km</span><span>Passou 14 km</span><span>Faltam 5.000 km</span></small></div><em class="bt2 troca"><span>Troquei</span><span>Feito</span></em></div>
+        <div class="li"><i class="med"><svg class="ic"><use href="#i-file-text"/></svg></i><div><b>Seguro</b><small>Vence em 9 dias</small></div></div>
+        <div class="li"><i class="med"><svg class="ic"><use href="#i-stethoscope"/></svg></i><div><b>Barulho ao frear</b><small>Provável: pastilha gasta</small></div></div>
+        <i class="dedo"></i>
+      </div>
+    </article>
+
+    <article class="mundo m-promo" style="--a:var(--promo);--t:var(--promo-t)">
+      <div class="colunas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dito"><h3>Promoções</h3><p>Das 8h às 22h, olha ofertas e cupons a cada 30 minutos. Só me chama quando chega no preço que eu pedi.</p></div>
+      <div class="fone" aria-hidden="true" data-ciclo="promo">
+        <div class="st"><b data-hora></b><i></i></div>
+        <div class="cab"><b>Promoções</b><span>C</span></div>
+        <div class="bl">
+          <small>Air fryer 4 litros</small>
+          <strong>R$ <span data-n="preco">289</span></strong>
+          <p class="troca2"><span>Esperando chegar em R$ 300</span><span>Chegou no seu preço</span></p>
+          <svg class="degraus" viewBox="0 0 264 96"><path class="alvo" d="M0 74h264"/><path class="linha" pathLength="100" d="M2 10h44v18h40V20h38v28h42V38h34v30h36v18h26"/></svg>
+        </div>
+        <div class="li"><i class="med"><svg class="ic"><use href="#i-tag"/></svg></i><div><b>Cupom de R$ 20</b><small>Vale até hoje</small></div></div>
+        <div class="li avisa"><i class="med"><svg class="ic"><use href="#i-bell"/></svg></i><div><b>Pode comprar</b><small>Menor preço em 40 dias</small></div></div>
+      </div>
+    </article>
+
+    <article class="mundo m-viag" style="--a:var(--viag);--t:var(--viag-t)">
+      <svg class="rota" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path id="trajeto" d="M-40 820C260 860 380 640 620 660S1000 520 1060 330 1300 60 1500 40"/></svg>
+      <i class="aviao" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#i-aviao"/></svg></i>
+      <div class="dito"><h3>Viagens</h3><p>Procura passagem em várias datas, todos os dias, e avisa quando o preço cai mais de 15%.</p></div>
+      <div class="fone" aria-hidden="true" data-ciclo="viag">
+        <div class="st"><b data-hora></b><i></i></div>
+        <div class="cab"><b>Viagens</b><span>C</span></div>
+        <div class="bl">
+          <small>Férias na serra</small>
+          <strong>R$ <span data-n="voo">1.052</span></strong>
+          <p class="troca2"><span>Procurando o melhor dia</span><span>Caiu 18%. Ida dia 21</span></p>
+        </div>
+        <div class="mes"><b>Janeiro</b><div class="dias"></div></div>
+        <div class="li"><i class="med"><svg class="ic"><use href="#i-list-checks"/></svg></i><div><b>O que levar</b><small>8 de 12 na mala</small></div></div>
+      </div>
+    </article>
+
+    <div class="junta">
+      <div class="dito"><h2>E todos moram no mesmo lugar.</h2>
+        <p>O HS Central nasceu de três aplicativos separados: finanças, carro e notas. Juntei os três e criei o resto. Cada um vê o que é seu, e o que é do casal aparece para os dois.</p></div>
+      <div class="fone bia" aria-hidden="true" data-ciclo="bia">
+        <div class="st"><b data-hora></b><i></i></div>
+        <div class="cab"><b>Nós</b><span>B</span></div>
+        <div class="bl">
+          <small>Acerto do mês</small>
+          <strong>R$ 253</strong>
+          <p>Bia paga para Caio</p>
+          <span class="par"><i>C</i><i>B</i></span>
+        </div>
+        <div class="li comb"><div><b>Trocar o sofá</b><small class="troca2"><span>Caio propôs, R$ 2.490</span><span>Combinado</span></small></div><em class="bt2 troca"><span>Topo</span><span><svg class="ic"><use href="#i-check"/></svg></span></em></div>
+        <div class="li"><div><b>Férias na serra</b><small>Faltam 23 dias</small></div></div>
+        <div class="bil"><small>Bilhete do Caio</small><p>tem pão de queijo no forno</p></div>
+        <i class="dedo"></i>
+      </div>
+      <i class="recado" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#i-aviao"/></svg></i>
+      <div class="fone caio" aria-hidden="true">
+        <div class="inicio"><div class="st"><b data-hora></b><i></i></div><div class="grade"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="hoje">
+          <div class="st"><b data-hora></b><i></i></div>
+          <div class="cab"><svg class="marca" viewBox="0 0 560 560"><use href="#h-a"/><use href="#h-b"/></svg><b>Hoje</b><span>C</span></div>
+          <div class="li" style="--a:var(--fin);--t:var(--fin-t)"><i class="med"><svg class="ic"><use href="#i-wallet"/></svg></i><div><b>Livre hoje, R$ 111</b><small>Energia vence amanhã</small></div></div>
+          <div class="li" style="--a:var(--carro);--t:var(--carro-t)"><i class="med"><svg class="ic"><use href="#i-car-front"/></svg></i><div><b>Troca de óleo</b><small>Faltam 30 km</small></div></div>
+          <div class="li" style="--a:var(--notas);--t:var(--notas-t)"><i class="med"><svg class="ic"><use href="#i-notebook-pen"/></svg></i><div><b>Dentista amanhã, 15:00</b><small>Veio da sua nota</small></div></div>
+          <div class="li" style="--a:var(--treino);--t:var(--treino-t)"><i class="med"><svg class="ic"><use href="#i-dumbbell"/></svg></i><div><b>Treino B às 18h</b><small>1 de 5 na semana</small></div></div>
+          <div class="li" style="--a:var(--promo);--t:var(--promo-t)"><i class="med"><svg class="ic"><use href="#i-tag"/></svg></i><div><b>Air fryer no seu preço</b><small>R$ 289, vale até hoje</small></div></div>
+          <div class="li" style="--a:var(--viag);--t:var(--viag-t)"><i class="med"><svg class="ic"><use href="#i-luggage"/></svg></i><div><b>Voo caiu 18%</b><small>Férias em 23 dias</small></div></div>
+          <div class="li" style="--a:var(--casa);--t:var(--casa-t)"><i class="med"><svg class="ic"><use href="#i-sofa"/></svg></i><div><b>Luz do quarto</b><small>Acesa</small></div></div>
+          <div class="rod"><span><svg class="ic"><use href="#i-search"/></svg>Procurar em tudo</span><em><svg class="ic"><use href="#i-plus"/></svg></em></div>
+        </div>
+      </div>
+    </div>
+    <div class="icones" aria-hidden="true">
+      <i style="--a:var(--casa);--t:var(--casa-t)"><svg class="ic"><use href="#i-sofa"/></svg><small>Casa</small></i>
+      <i style="--a:var(--treino);--t:var(--treino-t)"><svg class="ic"><use href="#i-dumbbell"/></svg><small>Treino</small></i>
+      <i style="--a:var(--notas);--t:var(--notas-t)"><svg class="ic"><use href="#i-notebook-pen"/></svg><small>Notas</small></i>
+      <i style="--a:var(--fin);--t:var(--fin-t)"><svg class="ic"><use href="#i-wallet"/></svg><small>Finanças</small></i>
+      <i style="--a:var(--carro);--t:var(--carro-t)"><svg class="ic"><use href="#i-car-front"/></svg><small>Carro</small></i>
+      <i style="--a:var(--promo);--t:var(--promo-t)"><svg class="ic"><use href="#i-tag"/></svg><small>Promoções</small></i>
+      <i style="--a:var(--viag);--t:var(--viag-t)"><svg class="ic"><use href="#i-luggage"/></svg><small>Viagens</small></i>
+    </div>
+    <svg class="h" viewBox="0 0 560 560" aria-hidden="true">
+      <g class="ha"><path id="h-a" style="fill:rgb(var(--casa))" d="M70 0L140 0A70 70 0 0 1 210 70L210 190L312 190L212 370L210 370L210 490A70 70 0 0 1 140 560L70 560A70 70 0 0 1 0 490L0 70A70 70 0 0 1 70 0Z"/></g>
+      <g class="hb"><path id="h-b" style="fill:rgb(var(--nos))" d="M490 560L420 560A70 70 0 0 1 350 490L350 370L248 370L348 190L350 190L350 70A70 70 0 0 1 420 0L490 0A70 70 0 0 1 560 70L560 490A70 70 0 0 1 490 560Z"/></g>
+    </svg>
+
+  </div>
+</section>
+
+<section class="noite" aria-label="De madrugada">
+  <div class="palco">
+    <div class="ditos">
+      <div class="dito"><h2>Meia-noite. Eu durmo.</h2><p>Os aplicativos continuam, sem ninguém olhando.</p></div>
+      <div class="dito"><h3>Roda automações</h3><p>Rotinas em Python coletam dados, processam arquivos com IA e deixam o resultado pronto antes de eu acordar.</p></div>
+      <div class="dito"><h3>Mede a internet</h3><p>Testa a conexão a cada 30 segundos e avisa quando cai e quando volta.</p></div>
+      <div class="dito"><h3>Guarda cópias</h3><p>De madrugada, tudo o que importa ganha uma cópia.</p></div>
+      <div class="dito"><h3>Obedece pelo Telegram</h3><p>De qualquer lugar eu vejo como está cada serviço, ligo ou reinicio. Se algo trava, volta sozinho.</p></div>
+    </div>
+    <div class="rolo noturno" aria-hidden="true">
+      <div class="faixa" data-faixa="tarefas" style="--a:var(--promo);--t:var(--promo-t)"><b>Roda automações</b></div>
+      <div class="faixa" data-faixa="voos" style="--a:var(--viag);--t:var(--viag-t)"><b>Vigia passagens</b></div>
+      <div class="faixa" data-faixa="rede" style="--a:var(--fin);--t:var(--fin-t)"><b>Mede a internet</b></div>
+      <div class="faixa" data-faixa="copias" style="--a:var(--casa);--t:var(--casa-t)"><b>Guarda cópias</b></div>
+      <div class="faixa" data-faixa="pulso" style="--a:var(--treino);--t:var(--treino-t)"><b>Confere os serviços</b></div>
+      <div class="agulha"><span>00:00</span></div>
+    </div>
+    <div class="fone trava" aria-hidden="true">
+      <div class="st"><i></i></div>
+      <b class="relogio rel"><i>0</i><i>0</i><i>:</i><i>0</i><i>0</i></b>
+      <div class="avisos">
+        <div class="av" style="--a:var(--promo);--t:var(--promo-t)"><i class="med"><svg class="ic"><use href="#i-cog"/></svg></i><div><b>Automação concluída</b><small>38 arquivos, nenhum erro</small></div><u>00:40</u></div>
+        <div class="av" style="--a:var(--fin);--t:var(--fin-t)"><i class="med"><svg class="ic"><use href="#i-wifi"/></svg></i><div><b>A internet voltou</b><small>Ficou 4 min fora</small></div><u>02:15</u></div>
+        <div class="av" style="--a:var(--casa);--t:var(--casa-t)"><i class="med"><svg class="ic"><use href="#i-copy-check"/></svg></i><div><b>Cópias feitas</b><small>Tudo conferido</small></div><u>03:30</u></div>
+        <div class="av" style="--a:var(--treino);--t:var(--treino-t)"><i class="med"><svg class="ic"><use href="#i-server"/></svg></i><div><b>Tudo no ar</b><small>Nenhum serviço parado</small></div><u>05:20</u></div>
+      </div>
+      <div class="alarme"><svg class="ic"><use href="#i-alarm-clock"/></svg><b>Bom dia</b></div>
+    </div>
+    <div class="aurora" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="saida">
+  <h2><span>Bom dia.</span> <span>Hora de trabalhar.</span></h2>
+  <div class="proxima" data-olha><a class="toca-porta tem b-trabalho" href="#trabalho"><span class="buraco"><i></i><span class="espreita" aria-hidden="true"><svg class="logo guarda" viewBox="60 34 136 188"><use href="#logo-c"/></svg></span></span><b>Projetos de trabalho</b><small>As ferramentas que fiz para o suporte.</small></a></div>
+  <div class="fim">
+    <p>Estou sempre estudando e em constante evolução, buscando os melhores meios e métodos do mercado e os melhores resultados. Por isso, esta página também está em constante atualização.</p>
+    <p class="dois"><a href="https://www.linkedin.com/in/iProHugoo/" target="_blank" rel="me noopener" title="LinkedIn"><svg class="marca" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="so-leitor">LinkedIn</span></a><a href="https://github.com/iProHugoo" target="_blank" rel="me noopener" title="GitHub"><svg class="marca" aria-hidden="true"><use href="#i-github"/></svg><span class="so-leitor">GitHub</span></a></p>
+  </div>
+</section>
+
+</div>
+
+<div class="vista v-trabalho" id="trabalho">
+
+<section class="trab" aria-label="Ferramentas">
+  <div class="palco">
+    <div class="folha" aria-hidden="true"></div>
+    <i class="fusao" aria-hidden="true"></i>
+    <header class="intro">
+      <h1>No trabalho, a planilha vira aplicativo.</h1>
+      <p>Trabalho com suporte de TI. Quando vejo um serviço chato que se repete, procuro um jeito de automatizar. Aqui as telas aparecem redesenhadas, sem marca e com dados inventados.</p>
+    </header>
+    <article class="obra">
+      <div class="obra-t"><h2>Controle de equipamentos</h2><p>Entregar, trocar, recolher e descartar notebooks e celulares, um passo por tela. Antes de gravar, o aplicativo confere a planilha de novo.</p><p class="formula">= Power Apps + Excel</p></div>
+      <div class="jan j1" aria-hidden="true" data-ciclo="planilha">
+        <div class="plan"></div>
+        <div class="acoes"><span>Entregar</span><span>Trocar</span><span>Recolher</span></div>
+        <div class="folheto"><b>Trocar equipamento</b><div class="li"><i class="med"><svg class="ic"><use href="#i-laptop"/></svg></i><div><b>Notebook 14</b><small>NB-20418, volta para o estoque</small></div></div><div class="li"><i class="med"><svg class="ic"><use href="#i-laptop"/></svg></i><div><b>Notebook 15</b><small>NB-20977, vai para Marina</small></div></div><em class="troca"><span>Registrar a troca</span><span>Conferido e registrado</span></em></div>
+      </div>
+    </article>
+    <article class="obra">
+      <div class="obra-t"><h2>Histórico de máquinas</h2><p>O relatório da semana chega, um fluxo guarda, e a tela mostra quem usou cada máquina, semana por semana.</p><p class="formula">= Power Automate + Office Scripts + Power Apps</p></div>
+      <div class="jan" aria-hidden="true" data-ciclo="semanas">
+        <div class="busca"><svg class="ic"><use href="#i-search"/></svg><span class="digita">NB-20418</span></div>
+        <div class="sem"></div>
+        <div class="quem"><span><i></i><b>Marina</b><small>7 semanas</small></span><span><i></i><b>Rui</b><small>3 semanas</small></span></div>
+      </div>
+    </article>
+    <article class="obra">
+      <div class="obra-t"><h2>Agente de documentos</h2><p>A pessoa cola as anotações. O agente devolve Word, PowerPoint ou Excel já no padrão da empresa, e confere antes de entregar.</p><p class="formula">= Microsoft 365 Copilot</p></div>
+      <div class="jan" aria-hidden="true" data-ciclo="docs">
+        <p class="rasc">reunião de terça:<br>trocar 12 notebooks,<br>custo por área,<br>começar em março</p>
+        <div class="papeis">
+          <div class="pp p1"><b></b><i></i><i></i><i></i><i></i><u></u></div>
+          <div class="pp p2"><b></b><u></u><u></u><u></u></div>
+          <div class="pp p3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="tipos"><span>Word</span><span>PowerPoint</span><span>Excel</span></div>
+      </div>
+    </article>
+    <article class="obra">
+      <div class="obra-t"><h2>Caixa de ferramentas</h2><p>Uma janela só para o suporte do Windows: limpa temporários, testa a rede, faz diagnóstico físico, destrava a impressora. Feita com um colega, em três idiomas. Começou com 9 funções em fevereiro de 2026. Hoje tem 20.</p><p class="formula">= PowerShell</p></div>
+      <div class="jan j-caixa" aria-hidden="true" data-ciclo="caixa">
+        <div class="servico"><svg class="ic"><use href="#i-trash"/></svg><div><b>Limpar temporários</b><small>Procurando</small></div><div class="regua"><i></i></div></div>
+        <svg class="maleta" viewBox="0 0 440 262">
+          <g class="hastes"><path d="M126 206L74 150M126 206L46 92M314 206L366 150M314 206L394 92"/></g>
+          <g class="bandeja b-e2"><path class="chapa" d="M0 0h112v42H0z"/><g class="itens" data-itens="network,folder-symlink"></g><path class="frente" d="M-3 14h118v30H-3z"/></g>
+          <g class="bandeja b-d2"><path class="chapa" d="M0 0h112v42H0z"/><g class="itens" data-itens="route"></g><path class="frente" d="M-3 14h118v30H-3z"/></g>
+          <g class="bandeja b-e1"><path class="chapa" d="M0 0h126v42H0z"/><g class="itens" data-itens="refresh-cw,list-checks,cog,printer,file-exclamation-point"></g><path class="frente" d="M-3 14h132v32H-3z"/></g>
+          <g class="bandeja b-d1"><path class="chapa" d="M0 0h126v42H0z"/><g class="itens" data-itens="clipboard-list,fingerprint-pattern,lock-keyhole,stethoscope,languages"></g><path class="frente" d="M-3 14h132v32H-3z"/></g>
+          <g class="corpo"><path class="chapa" d="M112 160h216v40H112z"/><g class="itens" data-itens="app-window,wrench,trash,brush-cleaning,hard-drive,memory-stick,users"></g><path class="frente" d="M106 184h228v68a6 6 0 0 1-6 6H112a6 6 0 0 1-6-6z"/><path class="fecho" d="M203 204h34v24h-34z"/></g>
+        </svg>
+      </div>
+    </article>
+    <article class="obra">
+      <div class="obra-t"><h2>Painel de chamados</h2><p>Também estudo ServiceNow, que organiza os pedidos do suporte. Um painel simples responde três coisas: quantos estão abertos, quantos estão no prazo e qual problema mais aparece.</p><p class="formula">= ServiceNow</p></div>
+      <div class="jan j-painel" aria-hidden="true" data-ciclo="painel">
+        <div class="numeros"><div><small>Abertos</small><b data-n="abertos">18</b></div><div><small>No prazo</small><b><span data-n="prazo">94</span>%</b><div class="regua"><i></i></div></div></div>
+        <ul class="tipos-c"><li style="--v:7"><span>Acesso</span><i></i><b>7</b></li><li style="--v:5"><span>Equipamento</span><i></i><b>5</b></li><li style="--v:4"><span>Programa</span><i></i><b>4</b></li><li class="cresce" style="--v:2"><span>Rede</span><i></i><b data-n="rede">2</b></li></ul>
+        <div class="novo-ch"><svg class="ic"><use href="#i-wifi"/></svg><div><b>Sem internet na sala 3</b><small>Chamado novo, tipo Rede</small></div></div>
+      </div>
+    </article>
+    <i class="sel" aria-hidden="true"></i>
+  </div>
+</section>
+
+<section class="saida">
+  <h2><span>Fora do trabalho,</span> <span>eu estudo.</span></h2>
+  <div class="proxima" data-olha><a class="toca-porta tem b-estudos" href="#estudos"><span class="buraco"><i></i><span class="espreita" aria-hidden="true"><svg class="logo guarda" viewBox="60 34 136 188"><use href="#logo-c"/></svg></span></span><b>Estudos</b><small>Agentes de IA, MCP e prompts, com exemplos.</small></a></div>
+  <div class="fim">
+    <p>Estou sempre estudando e em constante evolução, buscando os melhores meios e métodos do mercado e os melhores resultados. Por isso, esta página também está em constante atualização.</p>
+    <p class="dois"><a href="https://www.linkedin.com/in/iProHugoo/" target="_blank" rel="me noopener" title="LinkedIn"><svg class="marca" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="so-leitor">LinkedIn</span></a><a href="https://github.com/iProHugoo" target="_blank" rel="me noopener" title="GitHub"><svg class="marca" aria-hidden="true"><use href="#i-github"/></svg><span class="so-leitor">GitHub</span></a></p>
+  </div>
+</section>
+
+</div>
+
+<div class="vista v-estudos" id="estudos">
+
+<section class="capa">
+  <p class="data" aria-hidden="true">Uberlândia</p>
+  <h1><span>O mercado mudou.</span> <span>Eu fui estudar.</span></h1>
+  <p class="abre-e">Hoje eu estudo engenharia de IA: como fazer um bom pedido, como ligar a IA a outras ferramentas e como dividir o trabalho entre agentes.</p>
+  <ol class="sumario">
+    <li><a href="#e-prompts">Prompts</a></li>
+    <li><a href="#e-mcp">MCP</a></li>
+    <li><a href="#e-app">IA dentro do aplicativo</a></li>
+    <li><a href="#e-ms">Plataforma Microsoft</a></li>
+    <li><a href="#e-agentes">Agentes de IA</a></li>
+  </ol>
+</section>
+
+<section class="prompts" id="e-prompts" tabindex="-1">
+  <div>
+    <h2>Prompts</h2>
+    <p>Prompt é o pedido que a gente faz para a IA. Um bom pedido conta o problema, diz os limites e explica o que conta como pronto.</p>
+  </div>
+  <div class="pedido-e" data-olha>
+    <p class="fraco"><s>Faz um site de barbearia pra mim</s></p>
+    <p><span><mark>Para marcar um corte, o cliente precisa ligar.</mark> Quero um site em que ele marque sozinho.</span><em>o problema</em></p>
+    <p><span><mark>Não pode marcar dois no mesmo horário, nem na pausa do almoço.</mark></span><em>os limites</em></p>
+    <p><span>Está pronto quando der para <mark>marcar pelo celular em menos de um minuto.</mark></span><em>o que conta como pronto</em></p>
+  </div>
+</section>
+
+<section class="dupla">
+  <article id="e-mcp" tabindex="-1">
+    <svg class="regua-t" viewBox="0 0 560 432" data-olha role="img" aria-label="Uma régua de tomadas escrita MCP. Navegador, documentação e memória estão ligados nela, e o fio dela vai até a IA.">
+      <g class="fer t1"><rect class="papel-f" x="8" y="6" width="164" height="130" rx="12"/><path d="M8 38h164"/><circle cx="26" cy="22" r="4"/><circle cx="40" cy="22" r="4"/><rect x="56" y="14" width="102" height="16" rx="8"/><path class="corre-l" d="M28 60h88M28 78h64"/><path class="seta-f" d="M118 66l28 12-12 5-5 12z"/><text x="90" y="122" text-anchor="middle">Navegador</text></g>
+      <g class="fer t2"><path class="papel-f" d="M198 18a12 12 0 0 1 12-12h118l34 32v86a12 12 0 0 1-12 12H210a12 12 0 0 1-12-12z"/><path d="M328 6v22a10 10 0 0 0 10 10h24"/><rect class="marca-f" x="214" y="52" width="122" height="15"/><path d="M216 42h70M216 60h118M216 78h104"/><text x="280" y="122" text-anchor="middle">Documentação</text></g>
+      <g class="fer t3"><path d="M404 20h134a8 8 0 0 1 8 8v80"/><rect class="papel-f" x="388" y="30" width="150" height="106" rx="10"/><text class="lembra" x="463" y="78" text-anchor="middle">lembrete</text><text x="463" y="122" text-anchor="middle">Memória</text></g>
+      <g class="fio-t"><path d="M90 136C90 190 84 186 84 236M280 136C280 196 219 180 219 236M463 136C463 206 354 170 354 236"/></g>
+      <g class="regua-c"><rect x="8" y="304" width="422" height="96" rx="22"/><g class="tom"><path d="M52 334l12-14h40l12 14v14l-12 14h-40l-12-14zM187 334l12-14h40l12 14v14l-12 14h-40l-12-14zM322 334l12-14h40l12 14v14l-12 14h-40l-12-14z"/></g><g class="furos"><circle cx="69" cy="343" r="4"/><circle cx="84" cy="337" r="4"/><circle cx="99" cy="343" r="4"/><circle cx="204" cy="343" r="4"/><circle cx="219" cy="337" r="4"/><circle cx="234" cy="343" r="4"/><circle cx="339" cy="343" r="4"/><circle cx="354" cy="337" r="4"/><circle cx="369" cy="343" r="4"/></g><text x="219" y="391" text-anchor="middle">MCP</text></g>
+      <g class="plugue g1"><path d="M60 236h48l10 22v50l-14 34h-40l-14-34v-50z"/></g><g class="plugue g2"><path d="M195 236h48l10 22v50l-14 34h-40l-14-34v-50z"/></g><g class="plugue g3"><path d="M330 236h48l10 22v50l-14 34h-40l-14-34v-50z"/></g>
+      <path class="cabo" d="M430 352h44"/><rect class="caixa-ia" x="474" y="312" width="78" height="80" rx="14"/><text class="ia-t" x="513" y="364" text-anchor="middle">IA</text>
+    </svg>
+    <h2>MCP</h2>
+    <p>É uma tomada padrão: a IA se liga a outras ferramentas sem um fio diferente para cada uma. Já uso para abrir o navegador, ler documentação e guardar memória entre um trabalho e outro.</p>
+  </article>
+  <article id="e-app" tabindex="-1">
+    <svg class="prato" viewBox="0 0 560 432" data-olha role="img" aria-label="A foto de um prato com arroz, feijão, frango e salada vira a estimativa de cerca de 450 quilocalorias.">
+      <circle class="louca" cx="196" cy="214" r="158"/><circle class="aba" cx="196" cy="214" r="118"/>
+      <path class="arroz" d="M104 178c-8-44 40-76 84-74 26 2 34 26 26 50-10 32-40 48-68 52-22 2-38-8-42-28z"/><g class="grao"><path d="M126 164l9 5M146 142l9-3M170 124l4 9M188 146l8-4M150 170l9 2M176 164l6 7M196 122l8 4M120 186l8-4"/></g>
+      <path class="feijao" d="M104 224c14-18 60-16 78 2 16 18 8 62-16 76-26 12-70-34-62-78z"/><g class="caroco"><ellipse cx="130" cy="236" rx="9" ry="6"/><ellipse cx="154" cy="246" rx="9" ry="6"/><ellipse cx="138" cy="260" rx="9" ry="6"/><ellipse cx="160" cy="274" rx="9" ry="6"/></g>
+      <path class="frango" d="M206 204c20-24 70-30 92-10 20 20 8 52-22 62-30 8-74 4-82-16-4-14 2-24 12-36z"/><path class="grelha" d="M222 214l24 30M246 202l28 38M272 196l20 28"/>
+      <path class="folha-v" d="M206 278c16-14 52-16 64 0 8 14-10 34-32 40-24 4-46-22-32-40zM226 120c16-22 54-16 62 6 6 20-16 38-38 34-20-4-34-22-24-40z"/><circle class="tomate" cx="262" cy="136" r="17"/><circle class="tomate" cx="238" cy="298" r="13"/>
+      <g class="mira"><path d="M22 82V40h42M328 40h42v42M370 346v42h-42M64 388H22v-42"/></g>
+      <g class="rotulos-p"><g><path d="M206 128L392 62"/><text x="400" y="69">arroz</text></g><g><path d="M170 262L392 134"/><text x="400" y="141">feijão</text></g><g><path d="M290 220L392 206"/><text x="400" y="213">frango</text></g><g><path d="M262 296L392 278"/><text x="400" y="285">salada</text></g></g>
+      <rect class="clarao" x="0" y="0" width="392" height="432"/>
+      <text class="cerca" x="400" y="364">cerca de</text><text class="total" x="400" y="396">450 kcal</text>
+    </svg>
+    <h2>IA dentro do aplicativo</h2>
+    <p>No meu aplicativo de treino, a pessoa fotografa o prato e a IA estima a refeição. É uma estimativa, e a tela avisa isso.</p>
+  </article>
+</section>
+
+<section class="fluxo" id="e-ms" tabindex="-1">
+  <h2>Plataforma Microsoft</h2>
+  <p>Estudo Power Apps, Power Automate, PowerShell e Copilot. Um exemplo do que já fiz com eles: <a href="#trabalho">o histórico de máquinas</a>, que se atualiza sozinho.</p>
+  <ol data-olha>
+    <li><b>O relatório chega</b><span>toda semana</span></li>
+    <li><b>O fluxo guarda na planilha</b><span>Power Automate</span></li>
+    <li><b>A tela mostra o histórico</b><span>Power Apps</span></li>
+  </ol>
+</section>
+
+<section class="agentes" id="e-agentes" tabindex="-1" aria-label="Agentes de IA">
+  <div class="palco">
+    <div class="ag-t">
+      <h2>Agentes de IA</h2>
+      <ol class="passos">
+        <li><h3>Eu rascunho o pedido</h3><p>O que precisa ter e o que não pode acontecer.</p></li>
+        <li><h3>Um planeja</h3><p>Divide em partes: serviço, dia e hora.</p></li>
+        <li><h3>Um programa</h3><p>Sempre numa cópia, nunca no que já está no ar.</p></li>
+        <li><h3>Um revisa</h3><p>Aqui, achou um erro: dava para marcar na pausa do almoço.</p></li>
+        <li><h3>Um testa</h3><p>Marca um horário como se fosse um cliente.</p></li>
+        <li><h3>Eu dou o ok</h3><p>Sem ele, nada vai ao ar. Pode apertar.</p></li>
+      </ol>
+    </div>
+    <div class="mesa">
+      <div class="site" data-s="0" aria-hidden="true">
+        <svg class="risco" viewBox="0 0 320 640"><path pathLength="1" style="--n:1" class="moldura" d="M38.500 2.500C150 .8 230 2 283 1.800C306 2.200 318.500 16 318.400 39C319.300 230 317.600 420 318.600 600C318.800 624 305 638.600 281 638.200C190 639.200 110 637.700 40 638.500C15 638.600 1.600 624 1.800 601C.9 400 2.300 220 1.500 41C1.700 16 15 2.200 40 3.400"/><path pathLength="1" style="--n:2" d="M22 40C22 13.6 62 14.0 62 41C61.5 66.8 23 66.0 22.6 37.5"/><text class="ms" style="--n:3" x="74" y="47" font-size="19">nome</text><path pathLength="1" style="--n:4" d="M265.5 30.0L294.5 29.7"/><path pathLength="1" style="--n:5" d="M266.1 39.6L292.7 40.0"/><path pathLength="1" style="--n:6" d="M264.6 48.8L292.7 47.8"/><text class="ms" style="--n:7" x="20" y="110" font-size="22">marque seu horário</text><path pathLength="1" style="--n:8" d="M21 140C21 126.8 41 127.0 41 141C40.5 153.4 22 153.0 21.6 137.5"/><text class="ms" style="--n:9" x="50" y="147" font-size="16">serviço</text><path pathLength="1" style="--n:10" d="M18.2 158.9L302.6 161.3M300.2 158.7L298.6 209.5M300.8 205.4L15.1 206.2M20.4 208.7L18.7 157.4"/><text class="ms" style="--n:11" x="36" y="190" font-size="17">corte</text><path pathLength="1" style="--n:12" d="M240.5 183.8L283.4 184.3"/><path pathLength="1" style="--n:13" d="M16.5 213.9L302.8 213.2M300.1 209.6L299.4 262.3M303.6 258.0L15.6 259.5M20.8 263.3L19.4 209.7"/><text class="ms" style="--n:14" x="36" y="243" font-size="17">barba</text><path pathLength="1" style="--n:15" d="M240.2 236.9L285.0 238.3"/><path pathLength="1" style="--n:16" d="M17.6 264.7L304.0 267.5M301.0 263.3L300.5 313.5M300.9 310.7L15.1 311.2M19.7 314.8L19.8 264.1"/><text class="ms" style="--n:17" x="36" y="296" font-size="17">os dois</text><path pathLength="1" style="--n:18" d="M241.0 291.1L283.3 289.7"/><path pathLength="1" style="--n:19" d="M21 332C21 318.8 41 319.0 41 333C40.5 345.4 22 345.0 21.6 329.5"/><text class="ms" style="--n:20" x="50" y="339" font-size="16">dia</text><path pathLength="1" style="--n:21" d="M18.6 353.4L71.0 351.2M69.2 349.3L69.3 405.3M72.8 405.4L16.4 404.4M20.5 406.9L20.8 348.8"/><text class="ms" style="--n:22" x="45.0" y="383" font-size="14.5" text-anchor="middle">qua</text><path pathLength="1" style="--n:23" d="M74.5 350.8L129.6 350.7M126.6 349.5L126.2 404.5M128.9 402.6L73.7 402.9M76.8 406.1L76.4 349.5"/><text class="ms" style="--n:24" x="102.5" y="383" font-size="14.5" text-anchor="middle">qui</text><path pathLength="1" style="--n:25" d="M132.1 350.8L186.3 351.3M186.0 348.6L186.4 406.0M186.7 404.1L131.7 404.6M134.3 405.6L135.8 349.7"/><text class="ms" style="--n:26" x="160.0" y="383" font-size="14.5" text-anchor="middle">sáb</text><path pathLength="1" style="--n:27" d="M189.2 352.9L248.1 352.9M243.5 347.5L242.6 405.2M243.4 403.3L190.3 403.8M193.8 409.9L192.1 349.0"/><text class="ms" style="--n:28" x="217.5" y="383" font-size="14.5" text-anchor="middle">seg</text><path pathLength="1" style="--n:29" d="M247.0 352.4L305.2 351.9M300.5 346.9L300.5 409.0M303.7 403.0L245.6 404.9M251.4 406.4L251.3 347.3"/><text class="ms" style="--n:30" x="275.0" y="383" font-size="14.5" text-anchor="middle">ter</text><path pathLength="1" style="--n:31" d="M21 428C21 414.8 41 415.0 41 429C40.5 441.4 22 441.0 21.6 425.5"/><text class="ms" style="--n:32" x="50" y="435" font-size="16">hora</text><path pathLength="1" style="--n:33" d="M17.1 447.2L111.4 447.0M110.0 442.1L108.7 488.4M113.4 488.1L15.5 489.1M21.0 489.4L19.4 444.1"/><text class="ms" style="--n:34" x="64.3" y="473" font-size="15.5" text-anchor="middle">9h</text><path pathLength="1" style="--n:35" d="M113.2 444.9L208.1 445.9M204.6 441.6L205.6 491.1M206.0 487.8L112.2 488.9M114.7 491.6L115.9 443.6"/><text class="ms" style="--n:36" x="160.0" y="473" font-size="15.5" text-anchor="middle">10h</text><path pathLength="1" style="--n:37" d="M209.1 444.8L302.4 445.3M300.8 443.2L300.8 492.0M303.3 488.0L207.7 488.1M211.3 492.9L212.5 441.0"/><text class="ms" style="--n:38" x="255.7" y="473" font-size="15.5" text-anchor="middle">11h</text><path pathLength="1" style="--n:39" d="M18.1 497.0L109.4 495.8M107.3 492.5L109.1 543.1M111.2 538.5L19.2 539.4M19.2 542.1L20.0 492.5"/><text class="ms" style="--n:40" x="64.3" y="523" font-size="15.5" text-anchor="middle">12h</text><path pathLength="1" style="--n:41" d="M113.5 496.0L205.9 495.5M205.0 494.6L204.1 539.1M207.7 536.7L112.1 539.4M114.5 538.9L116.5 492.6"/><text class="ms" style="--n:42" x="160.0" y="523" font-size="15.5" text-anchor="middle">14h</text><path pathLength="1" style="--n:43" d="M209.8 497.0L301.2 497.3M300.2 491.2L298.7 541.4M303.0 538.4L206.3 539.1M210.1 542.0L210.9 494.1"/><text class="ms" style="--n:44" x="255.7" y="523" font-size="15.5" text-anchor="middle">15h</text><path pathLength="1" style="--n:45" d="M45 562.500L276 561.600C308 562 308.500 611 277 611.600L44 612.800C12 612 11.500 563.500 46 562.200"/><text class="ms" style="--n:46" x="160" y="594" font-size="19" text-anchor="middle">confirmar</text></svg>
+        <div class="bs">
+          <div class="bs-topo"><i><svg class="ic"><use href="#i-scissors"/></svg></i><b>Tesoura<small>Barbearia</small></b><u></u></div>
+          <b class="bs-h">Reserve seu horário</b>
+          <span class="bs-n" style="top:129px"><i>1</i>Serviço</span>
+          <div class="bs-s" style="top:160px"><b>Corte de cabelo</b><small>30 min</small><u>R$ 45</u></div>
+          <div class="bs-s" style="top:213px"><b>Barba</b><small>30 min</small><u>R$ 40</u></div>
+          <div class="bs-s e1" style="top:266px"><b>Corte e barba</b><small>60 min</small><u>R$ 75</u></div>
+          <span class="bs-n" style="top:321px"><i>2</i>Dia</span>
+          <div class="bs-d"><i>qua<b>30</b></i><i>qui<b>31</b></i><i class="e2">sáb<b>2</b></i><i>seg<b>4</b></i><i>ter<b>5</b></i></div>
+          <span class="bs-n" style="top:417px"><i>3</i>Horário</span>
+          <div class="bs-hs"><i>9:00</i><i class="e3">10:00</i><i>11:00</i><i class="almoco">12:00</i><i>14:00</i><i>15:00</i></div>
+          <em class="bs-b">Confirmar agendamento</em>
+          <div class="bs-ok"><i><svg class="ic"><use href="#i-check"/></svg></i><b>Horário<br>pré<span>-</span>reservado!</b><p>Corte e barba,<br>sábado, 2 de janeiro, às 10:00</p><em>Confirmar com o barbeiro</em></div>
+        </div>
+        <svg class="marcas" viewBox="0 0 320 640"><g class="plano"><path pathLength="1" d="M306 158C318 160 317 178 317 200C317 228 316 234 326 237C316 240 317 250 317 272C317 298 318 311 306 314"/><path pathLength="1" d="M306 350C318 352 316 366 326 378C316 390 318 403 306 406"/><path pathLength="1" d="M306 444C318 446 316 470 326 492C316 514 318 538 306 540"/></g><path class="volta" pathLength="1" d="M108 494C80 484 16 486 12 516C8 544 60 546 92 542C124 536 126 502 84 490C64 485 44 488 30 494"/><text class="volta-t" x="116" y="560">almoço!</text></svg>
+      </div>
+      <div class="gente" aria-hidden="true"><i style="--a:16 72 168;--t:255 255 255">Planeja</i><i style="--a:104 58 200;--t:255 255 255">Programa</i><i style="--a:var(--vermelho);--t:255 255 255">Revisa</i><i style="--a:var(--verde);--t:255 255 255">Testa</i></div>
+      <div class="deu"><button class="ok" type="button"><span>ok</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+      <p class="no-ar" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="depois">
+  <p>O site de barbearia é um modelo que eu desenvolvi. Nome, preços e horários aqui são inventados.</p>
+</section>
+
+<section class="saida">
+  <div><h2>Vamos conversar?</h2><p>Estou aberto a contatos. Mais certificações, formações e áreas de conhecimento estão sempre no meu LinkedIn.</p></div>
+  <div class="proxima" data-olha><a class="toca-porta tem b-inicio" href="#inicio"><span class="buraco"><i></i><span class="espreita" aria-hidden="true"><svg class="logo guarda" viewBox="60 34 136 188"><use href="#logo-c"/></svg></span></span><b>Início</b><small>O caminho até aqui, os certificados e as tecnologias.</small></a></div>
+  <div class="fim">
+    <p>Estou sempre estudando e em constante evolução, buscando os melhores meios e métodos do mercado e os melhores resultados. Por isso, esta página também está em constante atualização.</p>
+    <p class="dois"><a href="https://www.linkedin.com/in/iProHugoo/" target="_blank" rel="me noopener" title="LinkedIn"><svg class="marca" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="so-leitor">LinkedIn</span></a><a href="https://github.com/iProHugoo" target="_blank" rel="me noopener" title="GitHub"><svg class="marca" aria-hidden="true"><use href="#i-github"/></svg><span class="so-leitor">GitHub</span></a></p>
+  </div>
+</section>
+</div>
+
+</main>
+<script src="js/base.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/pessoais.js"></script>
+<script src="js/trabalho.js"></script>
+<script src="js/estudos.js"></script>
+<script src="js/rotas.js"></script>
+</body>
+</html>
