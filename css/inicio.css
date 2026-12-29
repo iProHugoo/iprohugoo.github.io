@@ -143,18 +143,18 @@
 .escolhe{padding:clamp(60px,10svh,110px) var(--mx) clamp(90px,16svh,170px)}
 .tocas{position:relative;margin-top:clamp(120px,20svh,200px);display:grid;gap:clamp(112px,17svh,150px)}
 
-/* ---- contato: dois ícones grandes, a faixa ciano inteira é clicável, e o coelho segue andando ---- */
+/* ---- contato: dois ícones soltos na faixa ciano, que invertem a cor no toque, e o coelho segue andando ---- */
 .contato{background:rgb(var(--ciano));color:rgb(var(--azul));padding:clamp(70px,12svh,130px) 0 34px}
 .contato h2{font-size:clamp(40px,7.6vw,118px);padding:0 var(--mx)}
 .contato p{padding:0 var(--mx)}
 .aberto{margin-top:18px;max-width:calc(56ch + var(--mx)*2)}
-.contato ul{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(34px,6svh,64px);border-block:3px solid rgb(var(--azul))}
-.contato li a{display:grid;gap:16px;padding:clamp(24px,4svh,44px) 20px clamp(18px,3svh,30px) var(--mx);text-decoration:none;font-weight:700;transition:background-color .25s,color .25s}
-.contato li+li{border-left:3px solid rgb(var(--azul))}
-.contato li .marca{width:clamp(88px,11vw,168px);height:clamp(88px,11vw,168px);transform-origin:0 100%}
-.contato li a:hover,.contato li a:focus-visible{background:rgb(var(--azul));color:rgb(var(--ciano))}
-.contato li a:focus-visible{outline-offset:-10px}
-.sempre{margin-top:clamp(36px,6svh,64px);max-width:calc(34em + var(--mx)*2);font-size:clamp(20px,2.1vw,34px);line-height:1.38;letter-spacing:-.012em}
+.contato ul{--ar:clamp(14px,1.5vw,24px);display:flex;gap:clamp(6px,1vw,16px);margin:clamp(22px,4.4svh,48px) 0 0 calc(var(--mx) - var(--ar))}
+.contato li a{display:grid;gap:14px;padding:var(--ar);border-radius:clamp(20px,2vw,32px);text-decoration:none;font-weight:700;transition:background-color .25s,color .25s}
+.contato li .marca{width:clamp(88px,11vw,168px);height:clamp(88px,11vw,168px)}
+.contato li a:is(:hover,:focus-visible,:active){background:rgb(var(--azul));color:rgb(var(--ciano))}
+.contato li a:hover .marca{transform:scale(1.06)}
+.contato li a:focus-visible{outline-color:rgb(var(--azul))}
+.sempre{margin-top:clamp(24px,4.4svh,48px);max-width:calc(34em + var(--mx)*2);font-size:clamp(20px,2.1vw,34px);line-height:1.38;letter-spacing:-.012em}
 .rastro{display:block;width:calc(100% - var(--mx));height:60px;margin:clamp(26px,4.6svh,48px) 0 0 var(--mx);fill:rgb(var(--azul));overflow:visible}
 .anima .rastro g{opacity:0;transition:opacity .16s calc(var(--n)*.13s)}.anima .rastro.visto g{opacity:1}
 .contato .agora{margin-top:26px;font-weight:640}
