@@ -209,6 +209,13 @@
     m.aurora = r; m.acorda = p > .86; return p;
   }
 
+  /* pelo teclado, chegar ao botão de um aplicativo leva até a cena dele */
+  const levaAte = (el, u, naTela) => $(".por-dentro", el)?.addEventListener("focus", (e) => { if (e.target.matches(":focus-visible") && !naTela()) scrollTo({ top: m.casa + (u / TOTAL) * m.casaD, behavior: "instant" }); });
+  mundos.forEach((el, i) => levaAte(el, ABRE + i * MUNDO + ENTRA + 14, () => mundos.findLast((x) => x.classList.contains("vivo")) === el && !el.classList.contains("encolhe")));
+  levaAte(junta, FIM_MUNDOS + 335 * .74, () => Math.abs(scrollY - m.casa - ((FIM_MUNDOS + 335 * .8) / TOTAL) * m.casaD) < H * .4);
+
+  ditosN.forEach((d, i) => { const la = () => m.noite + [.06, .24, .43, .6, .77][i] * m.noiteD; $(".por-dentro", d)?.addEventListener("focus", (e) => { if (e.target.matches(":focus-visible") && Math.abs(scrollY - la()) > H * .2) scrollTo({ top: la(), behavior: "instant" }); }); });
+
   let horaV = "";
   const daBia = doEl(bia), eu = {
     titulo, mede, cor: COR.azul, chao: "", pinta: () => DE_NOITE, tinta: (x) => eu.pinta(x), desliga() { dosMundos.forEach((c) => liga(c, false)); },

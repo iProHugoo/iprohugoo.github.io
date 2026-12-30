@@ -85,6 +85,7 @@
 
   function quadro(t) {
     const dt = Math.min(60, t - antes); antes = t;
+    if (R.classList.contains("em-dentro")) return void requestAnimationFrame(quadro); // a tela "por dentro" cobre tudo
     const alvo = indo ? indo.pos : scrollY, falta = alvo - suave; suave = Math.abs(falta) < .4 || Math.abs(falta) > Tela.H * 2.5 ? alvo : suave + falta * (1 - Math.exp(-dt / 85));
     const p = PAGINAS[ativa]; p.quadro(suave, t, dt); if (indo) indo.quadro(t); pinta();
     const fim = p.alto - Tela.H, k = indo || fim <= 0 ? 0 : prende(scrollY / fim); if (Math.abs(k - (quadro.k ?? -1)) > .002) { quadro.k = k; links.forEach((a) => a.hasAttribute("aria-current") && a.style.setProperty("--p", k.toFixed(3))); }

@@ -89,6 +89,8 @@
     jans.forEach((j, i) => liga(dasJans[i], i === atual && u > T_SEL)); falas.forEach((f, i) => f.classList.toggle("agora-sim", i === fala)); seleciona(...s);
   }
 
+  /* pelo teclado, chegar ao botão de uma ferramenta leva até ela */
+  falas.slice(1).forEach((f, i) => $(".por-dentro", f)?.addEventListener("focus", (e) => { if (e.target.matches(":focus-visible") && !f.classList.contains("agora-sim")) scrollTo({ top: m.trab + ((i ? T_FIM1 + (i - 1) * (T_ARR + T_FICA) + T_ARR + 20 : T_VIRA + 50) / T_TOTAL) * m.trabD, behavior: "instant" }); }));
   const eu = { titulo, mede, cor: COR.claro, chao: "", tinta: () => [COR.escuro, COR.claro, COR.sinal], quadro(y) { cenaTrab(y); eu.chao = y > m.trab + m.trabD + 6 ? COR.claro : ""; } };
   pagina("trabalho", eu);
 })();
