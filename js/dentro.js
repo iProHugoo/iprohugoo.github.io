@@ -42,7 +42,7 @@ function corre({tipo,b},abrindo){
  [D,i].forEach(e=>e.getAnimations().forEach(x=>x.effect?.getKeyframes&&!x.transitionProperty&&!x.animationName&&x.cancel()));
  L.className=`camada vai l-${tipo}`;L.style.setProperty("--cor",getComputedStyle(b).getPropertyValue("--cor"));
  const a=D.animate(q(j.d),o),c=i.animate(q(j.l),o);
- a.onfinish=()=>{c.cancel();L.className="camada";if(abrindo)return a.cancel();D.addEventListener("close",()=>{a.cancel();delete D.dataset.porta;b.classList.remove("pulou");if(tipo==="toca"){b.classList.add("volta");setTimeout(()=>b.classList.remove("volta"),700)}},{once:true})};
+ a.onfinish=()=>{c.cancel();L.className="camada";if(abrindo)return a.cancel();D.addEventListener("close",()=>{a.cancel();delete D.dataset.porta;b.classList.remove("pulou");if(tipo==="toca"){b.classList.add("voltou");setTimeout(()=>b.classList.remove("voltou"),700)}},{once:true})};
 }
 let indo=false;
 function entra(k,b,tipo){if(indo||D.open)return;const vai=()=>{indo=false;R.classList.add("ja-"+tipo);if(anima){porta={tipo,b};D.dataset.porta=tipo}abre(k,b);if(anima)corre(porta,true)};if(!anima||tipo!=="toca")return vai();indo=true;b.classList.add("pulou");setTimeout(vai,430)}
@@ -84,7 +84,7 @@ function boneco(s){const w=C.clientWidth,h=C.clientHeight,k=Math.min(2,devicePix
 function anda(t){if(!Tela.parado&&C?.isConnected&&C.clientWidth&&D.classList.contains("d-aberta")){const dt=Math.min(50,t-t0);if(pega==null)giro+=dt/3800;boneco(.5-.5*Math.cos(t/900))}t0=t;requestAnimationFrame(anda)}if(anima)requestAnimationFrame(anda);
 
 /* a entrada de cada projeto: a toca nos pessoais, a célula no trabalho, a folha nos estudos */
-const dica=t=>`<span class="dica" aria-hidden="true">${t}</span>`,DESENHO={toca:()=>'<span class="buraco"><i></i><span class="espreita"><svg class="logo guarda" viewBox="60 34 136 188" aria-hidden="true"><use href="#logo-c"/></svg></span></span>'+dica("espia aqui"),cel:x=>`<span>${x}</span><i class="cur"></i>${dica("abre aqui")}`,folha:()=>'<span class="vinco"></span>'+dica("vira a folha")};
+const dica=t=>`<span class="convite" aria-hidden="true">${t}</span>`,DESENHO={toca:()=>'<span class="buraco"><i></i><span class="espreita"><svg class="logo guarda" viewBox="60 34 136 188" aria-hidden="true"><use href="#logo-c"/></svg></span></span>'+dica("espia aqui"),cel:x=>`<span>${x}</span><i class="cur"></i>${dica("abre aqui")}`,folha:()=>'<span class="vinco"></span>'+dica("vira a folha")};
 const poePorta=(onde,k,tipo="toca")=>{const b=document.createElement("button"),f=tipo==="cel"&&$(".formula",onde),x=f?f.textContent.trim():"";f&&f.remove();b.type="button";b.className=`por-dentro p-${tipo}${x.length>26?" longa":""}`;b.dataset.abre=k;b.setAttribute("aria-label",`Ver por dentro: ${P[k].nome}${x?`, feito com ${x.slice(1).trim()}`:""}`);b.innerHTML=DESENHO[tipo](x);b.onclick=()=>entra(k,b,tipo);onde.append(b)};
 [["casa","casa"],["treino","treino"],["notas","notas"],["fin","fin"],["carro","carro"],["promo","promo"],["viag","viag"],["tri","tri"]].forEach(([c,k])=>poePorta($(`.m-${c} .dito`),k));
 /* no celular, a toca sai do texto e fica embaixo da cena */
