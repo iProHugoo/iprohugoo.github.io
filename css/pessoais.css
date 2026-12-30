@@ -115,6 +115,20 @@
 .dias small{display:block;font-size:11.5px;font-weight:560;opacity:.8}
 .dias .bom{background:rgb(var(--a));color:rgb(var(--t))}
 
+/* trilhas: as pegadas do coelho */
+.tri-rastro{position:absolute;inset:0;width:100%;height:100%;fill:rgb(var(--t))}
+.m-tri .regua i{transform:scaleX(.6)}
+.tri-etapa{border-radius:20px;background:rgb(var(--a)/.16);flex:none}
+.tri-etapa .li{background:none;min-height:52px;padding-block:7px}
+.tri-num{width:32px;height:32px;border-radius:99px;display:grid;place-items:center;flex:none;font-weight:720;background:rgb(var(--a)/.22)}
+.tri-num.feita,.tri-num.agora{background:rgb(var(--a));color:rgb(var(--t))}.tri-num .ic{width:18px;height:18px;stroke-width:3}
+.tri-pontos{position:relative;display:grid;gap:7px;padding:0 13px 12px 16px;font-size:14px}
+.tri-pontos span{display:flex;align-items:center;gap:13px}
+.tri-pontos i:not(.dedo){width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 2px rgb(var(--a)/.6);transition:background-color .25s}
+.tri-pontos .ic{width:15px;height:15px;stroke-width:3.4;color:rgb(var(--t));transform:scale(0);transition:transform .35s var(--mola)}
+.tri-pontos .tri-ok i{background:rgb(var(--a))}.tri-pontos .tri-ok .ic{transform:none}
+.tri-pontos .dedo{left:4px;top:17px}
+
 /* a junção */
 .junta .dito p{color:rgb(var(--luz)/.88)}
 .fone.caio{--t:var(--h0);--a:var(--fin);--corpo:var(--h1);padding:0;box-shadow:0 0 0 9px rgb(var(--h3)),0 60px 90px -40px #000}
@@ -124,7 +138,7 @@
 .hoje{background:rgb(var(--h0))}
 .hoje .cab{padding-bottom:6px}.hoje .cab b{margin-right:auto}
 .marca{width:27px;height:27px;flex:none}
-.hoje .li{background:rgb(26 32 40);min-height:60px}
+.hoje .li{background:rgb(26 32 40);min-height:52px;padding-block:6px}
 .rod{display:flex;gap:8px;margin-top:auto}
 .rod span{flex:1;display:flex;align-items:center;gap:9px;padding:0 16px;border-radius:99px;background:rgb(var(--h2));font-weight:560;color:rgb(var(--luz)/.8);font-size:14px}
 .rod em{width:52px;height:52px;border-radius:99px;display:grid;place-items:center;background:rgb(var(--luz));color:rgb(var(--h0))}
@@ -173,7 +187,7 @@ html:not(.anima) .base{height:60svh;min-height:400px}html:not(.anima) .dito.abre
   .moto{transform:none;width:min(56vw,860px,92svh);left:3vw;top:auto;bottom:5.2svh}
   .pista{display:block;position:absolute;left:0;right:0;bottom:calc(5.2svh - 11px);height:9px;background:repeating-linear-gradient(to right,var(--faixa) 0 88px,transparent 88px 146px)}
   .aviao{transform:translate(9vw,72svh) rotate(-24deg)}
-  .m-carro .dito,.m-viag .dito{top:15svh}
+  .m-carro .dito,.m-viag .dito,.m-tri .dito{top:15svh}
   .m-notas .dito{top:19svh}
   .junta .dito{width:min(38vw,540px);top:20svh}
   .junta .dito p{max-width:33ch;font-size:clamp(17px,1.35vw,20px)}
@@ -209,7 +223,7 @@ html:not(.anima) .base{height:60svh;min-height:400px}html:not(.anima) .dito.abre
 }
 
 /* ==== com movimento: as cenas ficam presas e a rolagem é o relógio ==== */
-.anima .casa{height:calc(100svh*10.7);background:rgb(var(--noite))}
+.anima .casa{height:calc(100svh*11.57);background:rgb(var(--noite))}
 .anima .casa .palco,.anima .noite .palco{position:sticky;top:0;height:100lvh;min-height:0;overflow:clip;padding:0;display:block}
 .anima :is(.mundo,.junta,.base){position:absolute;inset:0;height:auto;min-height:0}
 .anima .mundo:not(.vivo){opacity:0;pointer-events:none}
@@ -315,6 +329,10 @@ html:not(.anima) .base{height:60svh;min-height:400px}html:not(.anima) .dito.abre
 .anima [data-ciclo="viag"] .dias .bom{background:rgb(var(--a)/.13);color:inherit}
 .dias .olha{background:rgb(var(--a)/.5)!important}
 .anima [data-ciclo="viag"]:is([data-p="2"],[data-p="3"]) .dias .bom{background:rgb(var(--a));color:rgb(var(--t));transform:scale(1.12)}
+
+.anima [data-ciclo="tri"]:is([data-p="0"],[data-p="1"]) .marca-se i{background:none}
+.anima [data-ciclo="tri"]:is([data-p="0"],[data-p="1"]) .marca-se .ic{transform:scale(0)}
+.anima [data-ciclo="tri"]:is([data-p="0"],[data-p="1"]) .regua i{transform:scaleX(.5)}
 
 .fone.bia .dedo{right:24px;top:276px}
 .anima .bia .bil{scale:0;transition:scale .55s var(--mola)}

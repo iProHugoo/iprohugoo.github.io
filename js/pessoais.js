@@ -43,6 +43,7 @@
     carro: { t: [1900, 500, 2000, 3000], faz: (c, p) => { if (!p) conta(c, "km", 18720, 18764, 2300, milhar, (k) => k); } },
     promo: { t: [900, 2600, 3200, 600], faz: (c, p) => { if (!p) poe(c.el, "preco", "388"); if (p === 1) [[0, 388], [560, 399], [900, 372], [1250, 340], [1600, 362], [1900, 318], [2300, 289]].forEach(([ms, v]) => { const id = c.vez; setTimeout(() => c.vez === id && poe(c.el, "preco", v), ms); }); } },
     viag: { t: [400, 2300, 3300, 900], faz: (c, p) => { const d = $$(".dias span", c.el); if (!p) poe(c.el, "voo", "1.284"); if (p === 1) { const id = c.vez; let i = 0; const passa = () => { d.forEach((x, n) => x.classList.toggle("olha", c.vez === id && n === i && c.p === 1)); if (c.vez === id && c.p === 1 && ++i < 11) setTimeout(passa, 205); }; passa(); } else d.forEach((x) => x.classList.remove("olha")); if (p === 2) conta(c, "voo", 1284, 1052, 900, milhar); } },
+    tri: { t: [1300, 900, 3600, 900], faz: (c, p) => { if (!p) poe(c.el, "tri", "50"); if (p === 2) conta(c, "tri", 50, 60, 800, milhar); } },
     bia: { t: [1500, 900, 1300, 1150, 4400], faz: (c, p) => { $(".junta", raiz).dataset.r = p; } },
   });
 
@@ -58,12 +59,21 @@
     n.style.setProperty("--pauta", `${alt}px`); n.style.setProperty("--fase", `${(y % alt).toFixed(1)}px`);
   }
 
+  /* em Trilhas, o coelho deixa pegadas: atravessa a tela no computador, vai e volta atrás do telefone no celular */
+  const rastro = $(".tri-rastro"); let pegadas = [];
+  function pisa() {
+    const L = rastro.clientWidth, A = rastro.clientHeight, g = Tela.grande, n = g ? 13 : 17, lado = g ? Math.max(44, L * .042) : 30;
+    const onde = g ? (k) => [L * (1.06 * k - .03), A * (.8 + .1 * Math.sin(k * 8.5))] : (k) => [L * (.5 + .45 * Math.sin(k * 15)), A * (1 - .62 * k)];
+    rastro.innerHTML = Array.from({ length: n }, (_, i) => { const k = (i + .5) / n, [x, y] = onde(k), [x2, y2] = onde(k + .01), r = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI - 90; return `<use href="#pegada" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${(lado / 40).toFixed(2)})"/>`; }).join("");
+    pegadas = $$("use", rastro);
+  }
+
   const relogios = $$(".rel").map((r) => $$("i", r)), poeRel = (h) => relogios.forEach((r) => r.forEach((d, i) => { if (d.textContent !== h[i]) d.textContent = h[i]; }));
   const titulo = "Projetos pessoais, Hugo Coelho";
 
   if (!anima) {
     $$("[data-hora]", raiz).forEach((x) => { x.textContent = "09:41"; }); poeRel("06:00");
-    return pagina("pessoais", { titulo, mede() { if (!Tela.grande) $("#trajeto").setAttribute("d", ROTA_CEL); rolos(); pauta(); } });
+    return pagina("pessoais", { titulo, mede() { if (!Tela.grande) $("#trajeto").setAttribute("d", ROTA_CEL); rolos(); pauta(); pisa(); } });
   }
 
   /* ==== com movimento ==== */
@@ -74,8 +84,8 @@
   const horas = $$("[data-hora]", raiz).map((x) => [x, x.closest(".mundo,.junta")]), CORES = mundos.map((x) => getComputedStyle(x).getPropertyValue("--a").trim()), TINTAS = mundos.map((x) => getComputedStyle(x).getPropertyValue("--t").trim()), noMenu = $(".paginas a"), botaoMenu = $(".abre"), dosMundos = mundos.map((x) => doEl($("[data-ciclo]", x)));
 
   let W = 0, H = 0, grande = false;
-  // o caminho da casa, em centésimos de tela: a luz, sete mundos e a junção
-  const ABRE = 42, ENTRA = 42, FICA = 50, MUNDO = ENTRA + FICA, FIM_MUNDOS = ABRE + 7 * MUNDO, TOTAL = FIM_MUNDOS + 335;
+  // o caminho da casa, em centésimos de tela: a luz, os mundos e a junção
+  const ABRE = 42, ENTRA = 42, FICA = 50, MUNDO = ENTRA + FICA, ULT = mundos.length - 1, FIM_MUNDOS = ABRE + mundos.length * MUNDO, TOTAL = FIM_MUNDOS + 335;
   let m = {}, PH = H, ultimaLargura = 0, ultimaAltura = 0;
   const relativo = (el) => { const a = el.getBoundingClientRect(), b = palco.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
   function mede() {
@@ -95,11 +105,13 @@
     m.moto = moto.getBoundingClientRect().width;
     trajeto.setAttribute("d", grande ? ROTA : ROTA_CEL); m.rota = trajeto.getTotalLength();
     m.sobe = grande ? 0 : Math.max(0, ditoJ.offsetTop + ditoJ.offsetHeight + 26 - parseFloat(raiz.style.getPropertyValue("--fy")));
-    rolos(); pauta();
+    rolos(); pauta(); pisa();
   }
 
   const ROTA = trajeto.getAttribute("d");
   const poli = (pts) => `polygon(${pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})`;
+  /* a trilha sobe em curva e alarga até tomar a tela */
+  const trilho = (e) => { const A = W * .16; return { topo: PH * (1 - sai(prende(e * 1.9))), meia: mix(W * .05, W / 2 + A + 2, vai(prende(e * 1.45 - .45))), meio: (y) => W / 2 + A * Math.sin((y / PH) * 6.6) }; };
   /* cada mundo chega do jeito do material dele */
   const CHEGA = [
     (e) => { const { x, y } = m.bulbo, r = Math.hypot(Math.max(x, W - x), Math.max(y, PH - y)) * vai(e) * 1.02; return `circle(${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`; },
@@ -109,6 +121,7 @@
     (e) => { const x = vai(e) * (W + 260) - 130; return poli([[0, 0], [x + 120, 0], [x - 120, PH], [0, PH]]); },
     (e) => { const p = [[0, 0]], n = grande ? 9 : 6; for (let i = 0; i < n; i++) { const h = PH * vai(prende(e * 1.75 - i * (.75 / n))); p.push([(W * i) / n, h], [(W * (i + 1)) / n, h]); } return poli([...p, [W, 0]]); },
     (e) => { const c = .78, s = .62, d = vai(e) * (W * c + PH * s) * 1.01, dentro = ([x, y]) => d - (x * c + (PH - y) * s), q = [[0, 0], [W, 0], [W, PH], [0, PH]], r = []; q.forEach((a, i) => { const b = q[(i + 1) % 4], da = dentro(a), db = dentro(b); if (da >= 0) r.push(a); if (da * db < 0) { const k = da / (da - db); r.push([mix(a[0], b[0], k), mix(a[1], b[1], k)]); } }); return r.length > 2 ? poli(r) : "circle(0)"; },
+    (e) => { const { topo, meia, meio } = trilho(e), n = 40, a = [], b = []; for (let i = 0; i <= n; i++) { const y = mix(topo, PH, i / n); a.push([meio(y) - meia, y]); b.unshift([meio(y) + meia, y]); } return poli([...a, ...b]); },
   ];
   /* e o material segue a rolagem enquanto o mundo está na tela */
   const VIVE = [
@@ -119,6 +132,7 @@
     (w, e) => { const x = grande ? mix(-W * 1.02, 0, vai(e)) + parte(w, .3, 1) * W * .055 : mix(-W * .95, -m.moto / 2 - 8, vai(e)) + parte(w, .3, 1) * 22, g = x / (m.moto / 580) / 78 * 57.3; moto.style.transform = `translate3d(${x.toFixed(1)}px,${0}px,0)`; rodas.forEach((r) => (r.style.transform = `rotate(${g.toFixed(1)}deg)`)); },
     (w) => colunas.forEach((c, i) => { const f = [.86, .8, .83, .68, .6, .64, .46, .34, .2][i]; c.style.transform = `scaleY(${mix(1, f, vai(parte(w, .3 + i * .025, .62 + i * .025))).toFixed(3)})`; }),
     (w) => { const k = parte(w, .06, .98), a = trajeto.getPointAtLength(m.rota * k), b = trajeto.getPointAtLength(m.rota * Math.min(1, k + .012)), sx = W / 1440, sy = PH / 900; aviao.style.transform = `translate(${(a.x * sx).toFixed(1)}px,${(a.y * sy).toFixed(1)}px) rotate(${((Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 180) / Math.PI).toFixed(1)}deg)`; },
+    (w) => { const k = parte(w, .16, .86) * pegadas.length; pegadas.forEach((p, i) => (p.style.opacity = prende(k - i))); },
   ];
 
   /* no topo, cada palavra toma a cor de quem está passando por baixo dela */
@@ -130,10 +144,11 @@
     (e, x, y) => x <= vai(e) * (W + 260) - 10 - (240 * y) / PH,
     (e, x, y) => { const n = grande ? 9 : 6; return y <= PH * vai(prende(e * 1.75 - Math.min(n - 1, Math.floor((x / W) * n)) * (.75 / n))); },
     (e, x, y) => x * .78 + (PH - y) * .62 <= vai(e) * (W * .78 + PH * .62) * 1.01,
+    (e, x, y) => { const { topo, meia, meio } = trilho(e); return y >= topo && Math.abs(x - meio(y)) <= meia; },
   ];
   const DE_NOITE = [COR.luz, COR.azul, COR.ciano], NA_LUZ = [COR["casa-t"], COR.casa, COR["casa-t"]];
   function mundoNoTopo(x) {
-    for (let i = 6; i >= 0; i--) { const c = m.cobre?.[i]; if (c && (c.length ? x > c[0] && x < c[1] && m.alto > c[2] : COBRE[i](c.e, x, m.alto))) return [TINTAS[i], CORES[i], TINTAS[i]]; }
+    for (let i = ULT; i >= 0; i--) { const c = m.cobre?.[i]; if (c && (c.length ? x > c[0] && x < c[1] && m.alto > c[2] : COBRE[i](c.e, x, m.alto))) return [TINTAS[i], CORES[i], TINTAS[i]]; }
     return DE_NOITE;
   }
 
@@ -145,13 +160,13 @@
     abre.style.opacity = 1 - parte(u, ABRE + 6, ABRE + 24);
     const j = parte(u, FIM_MUNDOS, TOTAL), encolhe = j > 0; junta.classList.toggle("vivo", u > FIM_MUNDOS - MUNDO);
     mundos.forEach((el, i) => {
-      const ini = ABRE + i * MUNDO, e = parte(u, ini, ini + ENTRA), w = parte(u, ini, ini + MUNDO + ENTRA), coberto = !encolhe && i < 6 && u >= ini + MUNDO + ENTRA, vivo = e > 0 && !coberto && j < .2;
+      const ini = ABRE + i * MUNDO, e = parte(u, ini, ini + ENTRA), w = parte(u, ini, ini + MUNDO + ENTRA), coberto = !encolhe && i < ULT && u >= ini + MUNDO + ENTRA, vivo = e > 0 && !coberto && j < .21;
       el.classList.toggle("vivo", vivo); el.classList.toggle("encolhe", encolhe);
       liga(dosMundos[i], vivo && e > .45 && !encolhe);
       if (!vivo) return;
       if (!encolhe) { m.cobre[i] = { e }; el.style.clipPath = e >= 1 ? "none" : CHEGA[i](e, t); VIVE[i]?.(w, e); return; }
       // a tela vira bloco: a de cima encolhe primeiro e deixa ver a de baixo
-      const k = vai(parte(j, (6 - i) * .011, .125 + (6 - i) * .011)), v = m.vagas[i], raio = 16 * m.fator;
+      const k = vai(parte(j, (ULT - i) * .011, .125 + (ULT - i) * .011)), v = m.vagas[i], raio = 16 * m.fator;
       el.style.clipPath = `inset(${mix(0, v.y, k).toFixed(1)}px ${mix(0, W - v.x - v.w, k).toFixed(1)}px ${mix(0, PH - v.y - v.h, k).toFixed(1)}px ${mix(0, v.x, k).toFixed(1)}px round ${mix(0, raio, Math.min(1, k * 1.6)).toFixed(1)}px)`;
       m.cobre[i] = [mix(0, v.x, k), mix(W, v.x + v.w, k), mix(0, v.y, k)]; el.style.setProperty("--o", (1 - parte(k, .02, .3)).toFixed(2));
     });
@@ -163,7 +178,7 @@
     const cx = m.fone.x + m.fone.w / 2, cy = grande ? PH / 2 : m.fone.y + Math.min(m.fone.h, H - m.fone.y) / 2, S = grande ? Math.min(H * .74, W * .5) : W * .74, hx = grande ? W / 2 : W / 2, hy = grande ? H / 2 : H * .5;
     iconesI.forEach((el, i) => {
       const v = m.vagas[i], k = vai(parte(j, .3 + i * .006, .4 + i * .006)), f = m.fator * mix(1, .1, k);
-      el.style.opacity = j < .45 ? parte(j, .1 + (6 - i) * .009, .13 + (6 - i) * .009) : 0; el.style.transformOrigin = "0 0";
+      el.style.opacity = j < .45 ? parte(j, .1 + (ULT - i) * .009, .13 + (ULT - i) * .009) : 0; el.style.transformOrigin = "0 0";
       el.style.transform = `translate(${mix(v.x, hx - 31 * f, k).toFixed(1)}px,${mix(v.y, hy - 31 * f, k).toFixed(1)}px) scale(${f.toFixed(3)})`;
     });
     const chega = parte(j, .31, .44), bate = parte(j, .44, .49), desce = vai(parte(j, .52, .65)), s = mix(S * (1 + .035 * Math.sin(Math.PI * bate)), m.marca.w, desce), x = mix(hx, m.marca.x + m.marca.w / 2, desce), y = mix(hy, m.marca.y + m.marca.h / 2 + (grande ? 0 : m.sobe), desce), longe = (1 - sai(chega)) * (560 * (W / S) * .78 + 80);

@@ -13,6 +13,7 @@
   --carro:255 176 32;--carro-t:26 18 3;
   --promo:255 122 89;--promo-t:48 12 4;
   --viag:92 184 255;--viag-t:4 28 48;
+  --tri:236 140 240;--tri-t:48 10 52;
   --nos:252 134 180;--nos-t:54 10 28;
   --h0:9 12 16;--h1:21 26 33;--h2:31 38 46;--h3:38 46 56;
   /* do trabalho: a planilha */
@@ -82,7 +83,7 @@ h1:focus,h1:focus-visible,main:focus{outline:none}
 .menu button .ic{width:26px;height:26px}
 .menu nav{flex:1;display:flex;flex-direction:column}
 .menu nav a{flex:1;display:flex;align-items:center;padding:0 var(--mx);text-decoration:none;background:rgb(var(--a));color:rgb(var(--t));font-weight:800;font-size:clamp(29px,8.6vw,46px);letter-spacing:-.03em;line-height:1}
-.menu .m-p{background:linear-gradient(to right,rgb(var(--casa)) 0 14.3%,rgb(var(--treino)) 0 28.6%,rgb(var(--notas)) 0 42.9%,rgb(var(--fin)) 0 57.2%,rgb(var(--carro)) 0 71.5%,rgb(var(--promo)) 0 85.8%,rgb(var(--viag)) 0) 0 100%/100% 14px no-repeat,rgb(var(--a))}
+.menu .m-p{background:linear-gradient(to right,rgb(var(--casa)) 0 12.5%,rgb(var(--treino)) 0 25%,rgb(var(--notas)) 0 37.5%,rgb(var(--fin)) 0 50%,rgb(var(--carro)) 0 62.5%,rgb(var(--promo)) 0 75%,rgb(var(--viag)) 0 87.5%,rgb(var(--tri)) 0) 0 100%/100% 14px no-repeat,rgb(var(--a))}
 .menu .m-t{background:linear-gradient(to right,rgb(var(--risco)) 1.5px,transparent 0) 0 0/25% 100%,linear-gradient(to bottom,rgb(var(--risco)) 1.5px,transparent 0) 0 0/100% 34px,rgb(var(--claro))}
 .menu .m-e{background:linear-gradient(to right,rgb(226 104 96/.6) 2px,transparent 0) calc(var(--mx) - 10px) 0 no-repeat,linear-gradient(to bottom,transparent calc(100% - 1.5px),rgb(var(--linha)) 0) 0 0/100% 30px,rgb(var(--papel))}
 .menu nav a[aria-current]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.16em}
@@ -106,7 +107,7 @@ h1:focus,h1:focus-visible,main:focus{outline:none}
 .toca-porta:hover .buraco{transform:scale(1.045)}
 .toca-porta:active .buraco{transform:scale(.97)}
 .b-pessoais{--dentro:var(--casa)}
-.b-pessoais i{background:linear-gradient(to right,rgb(var(--casa)) 0 14.3%,rgb(var(--treino)) 0 28.6%,rgb(var(--notas)) 0 42.9%,rgb(var(--fin)) 0 57.2%,rgb(var(--carro)) 0 71.5%,rgb(var(--promo)) 0 85.8%,rgb(var(--viag)) 0)}
+.b-pessoais i{background:linear-gradient(to right,rgb(var(--casa)) 0 12.5%,rgb(var(--treino)) 0 25%,rgb(var(--notas)) 0 37.5%,rgb(var(--fin)) 0 50%,rgb(var(--carro)) 0 62.5%,rgb(var(--promo)) 0 75%,rgb(var(--viag)) 0 87.5%,rgb(var(--tri)) 0)}
 .b-trabalho i{background:linear-gradient(to right,rgb(var(--risco)) 2px,transparent 0) 0 0/12.5% 100%,linear-gradient(to bottom,rgb(var(--risco)) 2px,transparent 0) 0 0/100% 17%,rgb(var(--claro))}
 .b-estudos i{background:linear-gradient(to right,rgb(226 104 96/.7) 3px,transparent 0) 17% 0/100% 100% no-repeat,linear-gradient(to bottom,transparent calc(100% - 2px),rgb(var(--linha)) 0) 0 0/100% 17%,rgb(var(--papel))}
 .b-inicio i{background:rgb(var(--azul))}
