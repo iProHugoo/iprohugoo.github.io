@@ -1,4 +1,4 @@
-// Por dentro: um botão em cada projeto abre a história, as funções, o caminho e com o que foi feito.
+// Por dentro: uma entrada em cada projeto abre a história, as funções, o caminho e com o que foi feito.
 (() => {
 const P=PROJETOS,D=document.createElement("dialog");D.className="dentro";D.setAttribute("aria-labelledby","pd-t");document.body.append(D);
 const motoDaCena=$(".moto"),MOTO=`<svg viewBox="${motoDaCena.getAttribute("viewBox")}" aria-hidden="true">${motoDaCena.innerHTML}</svg>`;
@@ -26,9 +26,30 @@ function mostra(k,b){clearTimeout(relogio);const r=b?.getBoundingClientRect();mo
 /* dentro de uma moldura o navegador pode recusar o histórico: aí a tela abre e fecha sem ele */
 let naPilha=false;
 const marca=(como,v)=>{try{history[como](v,"");return true}catch{return false}};
+/* cada entrada diz como a tela nova é recortada (d) e a borda que vai junto (l) */
+const L=document.createElement("div");L.className="camada";L.setAttribute("aria-hidden","true");L.innerHTML="<i></i>";document.body.append(L);
+const SUAVE="cubic-bezier(.6,0,.2,1)",DOBRA="cubic-bezier(.5,0,.3,1)";
+const JEITO={
+ toca(b){const r=$(".buraco i",b).getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,m=Math.hypot(innerWidth,innerHeight)*1.25,e=(p,q)=>`ellipse(${p}px ${q}px at ${x}px ${y}px)`;return{d:[e(r.width/2,r.height/2),e(m,m)],l:[e(r.width/2+4,r.height/2+4),e(m*1.12,m*1.12)],vai:820,volta:640,easing:SUAVE}},
+ /* de célula em célula, como quem arrasta a seleção */
+ cel(b){const r=b.getBoundingClientRect(),W=innerWidth,H=innerHeight,n=9,q=(f,g)=>`inset(${[r.top,W-r.right,H-r.bottom,r.left].map(v=>Math.max(-g,v*(1-f)-g)+"px").join(" ")})`,f=[...Array(n+1)].map((_,i)=>1-(1-i/n)**1.7),K=g=>f.flatMap((v,i)=>i<n?[{clipPath:q(v,g),offset:i/n},{clipPath:q(f[i+1],g),offset:(i+.55)/n}]:[{clipPath:q(1,g),offset:1}]);return{d:K(0),l:K(4),vai:760,volta:560,easing:"linear"}},
+ /* a dobra sobe na diagonal, e o verso da folha vai na frente */
+ folha(b){const r=$(".vinco",b).getBoundingClientRect(),W=innerWidth,H=innerHeight,s0=r.width,y0=r.bottom,d=[],l=[],p=(...v)=>`polygon(${v.map(([x,y])=>`${x}px ${y}px`)})`;for(let i=0;i<=14;i++){const u=i/14,y=y0+(H-y0)*Math.min(1,u/.4),s=s0+(W+H-s0)*u**1.25;d.push(p([W,y-s],[W,y],[W-s,y]));l.push(p([W+1,y-s],[W-s,y+1],[W-s*.78,y-s*.78]))}return{d,l,vai:1050,volta:660,easing:DOBRA}}
+};
+let porta=null;
+function corre({tipo,b},abrindo){
+ const j=JEITO[tipo](b),o={duration:abrindo?j.vai:j.volta,easing:j.easing,direction:abrindo?"normal":"reverse",fill:"both"},q=v=>typeof v[0]==="string"?{clipPath:v}:v,i=$("i",L);
+ [D,i].forEach(e=>e.getAnimations().forEach(x=>x.effect?.getKeyframes&&!x.transitionProperty&&!x.animationName&&x.cancel()));
+ L.className=`camada vai l-${tipo}`;L.style.setProperty("--cor",getComputedStyle(b).getPropertyValue("--cor"));
+ const a=D.animate(q(j.d),o),c=i.animate(q(j.l),o);
+ a.onfinish=()=>{c.cancel();L.className="camada";if(abrindo)return a.cancel();D.addEventListener("close",()=>{a.cancel();delete D.dataset.porta;b.classList.remove("pulou");if(tipo==="toca"){b.classList.add("volta");setTimeout(()=>b.classList.remove("volta"),700)}},{once:true})};
+}
+let indo=false;
+function entra(k,b,tipo){if(indo||D.open)return;const vai=()=>{indo=false;R.classList.add("ja-"+tipo);if(anima){porta={tipo,b};D.dataset.porta=tipo}abre(k,b);if(anima)corre(porta,true)};if(!anima||tipo!=="toca")return vai();indo=true;b.classList.add("pulou");setTimeout(vai,430)}
 function abre(k,b){naPilha=marca("pushState",{dentro:k});mostra(k,b)}
-function some(){naPilha=false;clearTimeout(relogio);R.classList.remove("em-dentro");D.classList.remove("d-aberta");clearInterval(rel);solta=true;relogio=setTimeout(()=>D.close(),anima?700:0)}
-function fecha(){if(!naPilha)return some();history.back();setTimeout(()=>D.classList.contains("d-aberta")&&naPilha&&some(),400)}
+let socorro=0;
+function some(){naPilha=false;clearTimeout(socorro);if(porta){corre(porta,false);porta=null}clearTimeout(relogio);R.classList.remove("em-dentro");D.classList.remove("d-aberta");clearInterval(rel);solta=true;relogio=setTimeout(()=>D.close(),anima?700:0)}
+function fecha(){if(!naPilha)return some();history.back();socorro=setTimeout(()=>D.classList.contains("d-aberta")&&naPilha&&some(),400)}
 D.addEventListener("cancel",e=>{e.preventDefault();fecha()});
 addEventListener("popstate",e=>{const k=e.state?.dentro;if(k&&P[k])mostra(k);else if(D.open)some()});
 addEventListener("resize",()=>D.open&&pegadas());
@@ -62,16 +83,17 @@ function boneco(s){const w=C.clientWidth,h=C.clientHeight,k=Math.min(2,devicePix
  L.map(([p,r,g,v])=>[P(p),P(r),g,v]).sort((m,n)=>m[0][2]+m[1][2]-n[0][2]-n[1][2]).forEach(([m,n,g,v])=>{const z=(m[2]+n[2])/2,l=Math.max(0,Math.min(1,.62+z*.7));for(const[d,cor]of[[3,"rgb(20 29 9)"],[0,v?`rgb(${120+60*l} ${175+65*l} ${36+40*l})`:`rgb(${150+80*l} ${156+80*l} ${138+82*l})`]]){x.strokeStyle=cor;x.lineWidth=g*esc*(m[3]+n[3])/2+d;x.beginPath();x.moveTo(m[0],m[1]);x.lineTo(n[0],n[1]+.01);x.stroke()}})}
 function anda(t){if(!Tela.parado&&C?.isConnected&&C.clientWidth&&D.classList.contains("d-aberta")){const dt=Math.min(50,t-t0);if(pega==null)giro+=dt/3800;boneco(.5-.5*Math.cos(t/900))}t0=t;requestAnimationFrame(anda)}if(anima)requestAnimationFrame(anda);
 
-/* o botão de cada projeto, no lugar onde ele já aparece */
-const poeBotao=(onde,k)=>{const b=document.createElement("button");b.type="button";b.className="por-dentro";b.dataset.abre=k;b.innerHTML=`<span>Ver por dentro<span class="so-leitor">: ${P[k].nome}</span></span>${ic("plus")}`;b.onclick=()=>abre(k,b);onde.append(b)};
-[["casa","casa"],["treino","treino"],["notas","notas"],["fin","fin"],["carro","carro"],["promo","promo"],["viag","viag"],["tri","tri"]].forEach(([c,k])=>poeBotao($(`.m-${c} .dito`),k));
-/* no celular, o botão do aplicativo sai do texto e fica embaixo da cena */
+/* a entrada de cada projeto: a toca nos pessoais, a célula no trabalho, a folha nos estudos */
+const dica=t=>`<span class="dica" aria-hidden="true">${t}</span>`,DESENHO={toca:()=>'<span class="buraco"><i></i><span class="espreita"><svg class="logo guarda" viewBox="60 34 136 188" aria-hidden="true"><use href="#logo-c"/></svg></span></span>'+dica("espia aqui"),cel:x=>`<span>${x}</span><i class="cur"></i>${dica("abre aqui")}`,folha:()=>'<span class="vinco"></span>'+dica("vira a folha")};
+const poePorta=(onde,k,tipo="toca")=>{const b=document.createElement("button"),f=tipo==="cel"&&$(".formula",onde),x=f?f.textContent.trim():"";f&&f.remove();b.type="button";b.className=`por-dentro p-${tipo}${x.length>26?" longa":""}`;b.dataset.abre=k;b.setAttribute("aria-label",`Ver por dentro: ${P[k].nome}${x?`, feito com ${x.slice(1).trim()}`:""}`);b.innerHTML=DESENHO[tipo](x);b.onclick=()=>entra(k,b,tipo);onde.append(b)};
+[["casa","casa"],["treino","treino"],["notas","notas"],["fin","fin"],["carro","carro"],["promo","promo"],["viag","viag"],["tri","tri"]].forEach(([c,k])=>poePorta($(`.m-${c} .dito`),k));
+/* no celular, a toca sai do texto e fica embaixo da cena */
 const larga=matchMedia("(min-width:900px)"),ajeita=()=>$$(".mundo").forEach(m=>(larga.matches?$(".dito",m):m).append($(".por-dentro",m)));
 larga.addEventListener("change",ajeita);
-["auto","rede","copia","tele"].forEach((k,i)=>poeBotao($$(".ditos .dito")[i+1],k));
-poeBotao($(".junta .dito"),"hs");
-["equip","hist","agente","caixa","painel"].forEach((k,i)=>poeBotao($$(".obra-t")[i],k));
-poeBotao($(".depois"),"barb");
+["auto","rede","copia","tele"].forEach((k,i)=>poePorta($$(".ditos .dito")[i+1],k));
+poePorta($(".junta .dito"),"hs");
+["equip","hist","agente","caixa","painel"].forEach((k,i)=>poePorta($$(".obra-t")[i],k,"cel"));
+poePorta($(".depois"),"barb","folha");
 ajeita();
 if(history.state?.dentro)marca("replaceState",null);
 })();
